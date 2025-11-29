@@ -1,0 +1,9 @@
+<svg width="200" height="100" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Yellow blob shape (stone-like) -->
+  <path d="M25 15C25 6.71573 31.7157 0 40 0H60C68.2843 0 75 6.71573 75 15V20C75 22.7614 77.2386 25 80 25H85C93.2843 25 100 31.7157 100 40V50C100 58.2843 93.2843 65 85 65H75C72.2386 65 70 67.2386 70 70V75C70 83.2843 63.2843 90 55 90H40C31.7157 90 25 83.2843 25 75V60C25 57.2386 22.7614 55 20 55H10C1.71573 55 -5 48.2843 -5 40V25C-5 16.7157 1.71573 10 10 10H20C22.7614 10 25 7.23858 25 5V15Z" fill="#FFD700"/>
+  <!-- Number 1 cutout (white for dark mode) -->
+  <path d="M50 8L50 48L58 48L58 52L42 52L42 8L50 8Z" fill="#FFFFFF"/>
+  <path d="M46 8L54 8L54 14L46 14L46 8Z" fill="#FFFFFF"/>
+  <!-- StoneOne text -->
+  <text x="110" y="55" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#FFD700">StoneOne</text>
+</svg>
