@@ -1,0 +1,24 @@
+node_modules
+/.claude/*
+# ignores all files starting with ".env" except the ".env.sample"
+.env*
+!.env.sample
+!.env.test
+
+
+*mwb.bak
+
+testCoverage
+coverage
+
+*.sandbox*
+/.idea/*
+
+dist
+mtrs
+
+cli-logs*
+
+src/api/coverage
+src/api/testCoverage
+/.cursor/*

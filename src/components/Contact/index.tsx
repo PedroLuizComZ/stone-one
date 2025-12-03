@@ -1,35 +1,104 @@
+"use client";
+
+import { useState } from "react";
 
 const Contact = () => {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState("");
+  const [error, setError] = useState("");
+
+  // Validação simplificada de email
+  function validateEmail(email: string): boolean {
+    return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    setSuccess("");
+    if (!name || !email || !message) {
+      setError("Preencha todos os campos.");
+      return;
+    }
+    if (!validateEmail(email)) {
+      setError("Digite um email válido.");
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setSuccess(
+          "Mensagem enviada com sucesso! Em breve entraremos em contato.",
+        );
+        setName("");
+        setEmail("");
+        setMessage("");
+      } else {
+        setError(
+          data.error ||
+            "Ocorreu um erro ao enviar. Tente novamente mais tarde.",
+        );
+      }
+    } catch {
+      setError("Ocorreu um erro de conexão. Tente novamente mais tarde.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <section id="contact" className="overflow-hidden py-16 md:py-20 lg:py-28">
       <div className="container">
         <div className="-mx-4 flex flex-wrap">
           <div className="w-full px-4 lg:w-8/12 xl:w-7/12">
             <div
-              className="mb-12 rounded-xs bg-white px-8 py-11 shadow-three dark:bg-gray-dark sm:p-[55px] lg:mb-5 lg:px-8 xl:p-[55px]"
+              className="shadow-three dark:bg-gray-dark mb-12 rounded-xs bg-white px-8 py-11 sm:p-[55px] lg:mb-5 lg:px-8 xl:p-[55px]"
               data-wow-delay=".15s
               "
             >
-              <h2 className="mb-3 text-2xl font-bold text-black dark:text-white sm:text-3xl lg:text-2xl xl:text-3xl">
+              <h2 className="mb-3 text-2xl font-bold text-black sm:text-3xl lg:text-2xl xl:text-3xl dark:text-white">
                 Entre em Contato
               </h2>
-              <p className="mb-12 text-base font-medium text-body-color">
-                Estamos prontos para transformar sua ideia em realidade. Envie sua mensagem e retornaremos o mais breve possível.
+              <p className="text-body-color mb-12 text-base font-medium">
+                Estamos prontos para transformar sua ideia em realidade. Envie
+                sua mensagem e retornaremos o mais breve possível.
               </p>
-              <form>
+              <form onSubmit={handleSubmit}>
+                {error && (
+                  <div className="mb-4 rounded bg-red-100 p-3 font-semibold text-red-600">
+                    {error}
+                  </div>
+                )}
+                {success && (
+                  <div className="mb-4 rounded bg-green-100 p-3 font-semibold text-green-700">
+                    {success}
+                  </div>
+                )}
                 <div className="-mx-4 flex flex-wrap">
                   <div className="w-full px-4 md:w-1/2">
                     <div className="mb-8">
                       <label
                         htmlFor="name"
-                        className="mb-3 block text-sm font-medium text-dark dark:text-white"
+                        className="text-dark mb-3 block text-sm font-medium dark:text-white"
                       >
                         Seu Nome
                       </label>
                       <input
                         type="text"
+                        id="name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
                         placeholder="Digite seu nome"
-                        className="border-stroke w-full rounded-xs border bg-[#f8f8f8] px-6 py-3 text-base text-body-color outline-hidden focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:shadow-two dark:focus:border-primary dark:focus:shadow-none"
+                        className="border-stroke text-body-color focus:border-primary dark:text-body-color-dark dark:shadow-two dark:focus:border-primary w-full rounded-xs border bg-[#f8f8f8] px-6 py-3 text-base outline-hidden dark:border-transparent dark:bg-[#2C303B] dark:focus:shadow-none"
                       />
                     </div>
                   </div>
@@ -37,14 +106,17 @@ const Contact = () => {
                     <div className="mb-8">
                       <label
                         htmlFor="email"
-                        className="mb-3 block text-sm font-medium text-dark dark:text-white"
+                        className="text-dark mb-3 block text-sm font-medium dark:text-white"
                       >
                         Seu Email
                       </label>
                       <input
                         type="email"
+                        id="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         placeholder="Digite seu email"
-                        className="border-stroke w-full rounded-xs border bg-[#f8f8f8] px-6 py-3 text-base text-body-color outline-hidden focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:shadow-two dark:focus:border-primary dark:focus:shadow-none"
+                        className="border-stroke text-body-color focus:border-primary dark:text-body-color-dark dark:shadow-two dark:focus:border-primary w-full rounded-xs border bg-[#f8f8f8] px-6 py-3 text-base outline-hidden dark:border-transparent dark:bg-[#2C303B] dark:focus:shadow-none"
                       />
                     </div>
                   </div>
@@ -52,21 +124,28 @@ const Contact = () => {
                     <div className="mb-8">
                       <label
                         htmlFor="message"
-                        className="mb-3 block text-sm font-medium text-dark dark:text-white"
+                        className="text-dark mb-3 block text-sm font-medium dark:text-white"
                       >
                         Sua Mensagem
                       </label>
                       <textarea
+                        id="message"
                         name="message"
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
                         rows={5}
                         placeholder="Digite sua mensagem"
-                        className="border-stroke w-full resize-none rounded-xs border bg-[#f8f8f8] px-6 py-3 text-base text-body-color outline-hidden focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:shadow-two dark:focus:border-primary dark:focus:shadow-none"
+                        className="border-stroke text-body-color focus:border-primary dark:text-body-color-dark dark:shadow-two dark:focus:border-primary w-full resize-none rounded-xs border bg-[#f8f8f8] px-6 py-3 text-base outline-hidden dark:border-transparent dark:bg-[#2C303B] dark:focus:shadow-none"
                       ></textarea>
                     </div>
                   </div>
                   <div className="w-full px-4">
-                    <button className="rounded-xs bg-primary px-9 py-4 text-base font-medium text-white shadow-submit duration-300 hover:bg-primary/90 dark:shadow-submit-dark">
-                      Enviar Mensagem
+                    <button
+                      type="submit"
+                      className="bg-primary shadow-submit hover:bg-primary/90 dark:shadow-submit-dark rounded-xs px-9 py-4 text-base font-medium text-white duration-300 disabled:opacity-50"
+                      disabled={loading}
+                    >
+                      {loading ? "Enviando..." : "Enviar Mensagem"}
                     </button>
                   </div>
                 </div>
@@ -74,42 +153,13 @@ const Contact = () => {
             </div>
           </div>
           <div className="w-full px-4 lg:w-4/12 xl:w-5/12">
-            <div className="rounded-xs bg-white px-8 py-11 shadow-three dark:bg-gray-dark sm:p-[55px] lg:px-8 xl:p-[55px]">
+            <div className="shadow-three dark:bg-gray-dark rounded-xs bg-white px-8 py-11 sm:p-[55px] lg:px-8 xl:p-[55px]">
               <h3 className="mb-6 text-xl font-bold text-black dark:text-white">
                 Informações de Contato
               </h3>
               <div className="space-y-6">
                 <div className="flex items-start">
-                  <div className="mr-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="text-primary"
-                    >
-                      <path
-                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.789.967-1.084 1.164-.297.199-.545.223-.99.075-.446-.15-1.881-.693-3.585-2.206-1.326-1.18-2.223-2.64-2.483-3.084-.26-.446-.028-.688.195-.887.202-.18.446-.446.669-.67.223-.223.297-.372.446-.62.15-.248.075-.372-.037-.52-.113-.15-.99-1.19-1.356-1.63-.363-.438-.727-.37-.99-.372-.26 0-.545-.037-.99.15-.446.186-1.69.867-1.69 2.13 0 1.26.99 2.483 1.133 2.65.15.167 1.953 2.98 4.73 4.18.66.29 1.175.445 1.576.57.66.223 1.26.193 1.733.118.51-.08 1.58-.646 1.804-1.27.223-.62.223-1.15.15-1.27-.074-.12-.272-.198-.57-.347z"
-                        fill="currentColor"
-                      />
-                      <path
-                        d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"
-                        fill="currentColor"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="mb-1 text-base font-semibold text-black dark:text-white">
-                      WhatsApp
-                    </h4>
-                    <p className="text-body-color text-base dark:text-body-color-dark">
-                      (00) 00000-0000
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start">
-                  <div className="mr-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                  <div className="bg-primary/10 mr-4 flex h-12 w-12 items-center justify-center rounded-full">
                     <svg
                       width="24"
                       height="24"
@@ -128,13 +178,18 @@ const Contact = () => {
                     <h4 className="mb-1 text-base font-semibold text-black dark:text-white">
                       Telefone
                     </h4>
-                    <p className="text-body-color text-base dark:text-body-color-dark">
-                      (00) 0000-0000
-                    </p>
+
+                    <a
+                      href="tel:+5511973187541"
+                      className="text-body-color dark:text-body-color-dark hover:text-primary text-base transition-colors"
+                    >
+                      +55 (11) 97318-7541
+                    </a>
                   </div>
                 </div>
+
                 <div className="flex items-start">
-                  <div className="mr-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                  <div className="bg-primary/10 mr-4 flex h-12 w-12 items-center justify-center rounded-full">
                     <svg
                       width="24"
                       height="24"
@@ -144,17 +199,20 @@ const Contact = () => {
                       className="text-primary"
                     >
                       <path
-                        d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+                        d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"
                         fill="currentColor"
                       />
                     </svg>
                   </div>
                   <div>
                     <h4 className="mb-1 text-base font-semibold text-black dark:text-white">
-                      Email
+                      Endereço
                     </h4>
-                    <p className="text-body-color text-base dark:text-body-color-dark">
-                      contato@stoneone.com.br
+                    <p className="text-body-color dark:text-body-color-dark text-base">
+                      R. Onze de Junho, Centro, 289 AP 121
+                    </p>
+                    <p className="text-body-color dark:text-body-color-dark text-base">
+                      Jundiaí, SP
                     </p>
                   </div>
                 </div>
