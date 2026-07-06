@@ -3,15 +3,20 @@
 import { Link, usePathname } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 
-// Toggle: shows the language you will SWITCH TO; one click inverts pt-BR/en.
+const locales = [
+  { code: "pt-BR", label: "PT" },
+  { code: "en", label: "EN" },
+] as const;
+
+// Segmented toggle: the ACTIVE language is highlighted; clicking anywhere
+// switches to the other one.
 const LanguageSwitcher = () => {
   const pathname = usePathname();
-  const locale = useLocale();
+  const activeLocale = useLocale();
 
-  const targetLocale = locale === "en" ? "pt-BR" : "en";
-  const targetLabel = locale === "en" ? "PT" : "EN";
+  const targetLocale = activeLocale === "en" ? "pt-BR" : "en";
   const ariaLabel =
-    locale === "en" ? "Mudar para Português" : "Switch to English";
+    activeLocale === "en" ? "Mudar para Português" : "Switch to English";
 
   return (
     <Link
@@ -19,18 +24,20 @@ const LanguageSwitcher = () => {
       locale={targetLocale}
       aria-label={ariaLabel}
       title={ariaLabel}
-      className="border-body-color/20 text-dark hover:border-primary hover:text-primary flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition dark:border-white/20 dark:text-white/80 dark:hover:border-primary dark:hover:text-white"
+      className="group border-body-color/20 hover:border-primary dark:hover:border-primary flex cursor-pointer items-center rounded-full border p-1 transition dark:border-white/20"
     >
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        className="fill-current"
-        aria-hidden
-      >
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" />
-      </svg>
-      {targetLabel}
+      {locales.map(({ code, label }) => (
+        <span
+          key={code}
+          className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+            activeLocale === code
+              ? "bg-primary text-white"
+              : "text-body-color group-hover:text-primary dark:text-white/50 dark:group-hover:text-white"
+          }`}
+        >
+          {label}
+        </span>
+      ))}
     </Link>
   );
 };
