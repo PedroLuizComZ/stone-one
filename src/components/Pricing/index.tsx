@@ -1,62 +1,74 @@
-"use client";
-import { useState } from "react";
+import { useTranslations } from "next-intl";
 import SectionTitle from "../Common/SectionTitle";
 import OfferList from "./OfferList";
 import PricingBox from "./PricingBox";
 
+const plans = [
+  {
+    key: "site",
+    offers: [
+      { key: "offer1", status: "active" },
+      { key: "offer2", status: "active" },
+      { key: "offer3", status: "active" },
+      { key: "offer4", status: "active" },
+      { key: "offer5", status: "inactive" },
+      { key: "offer6", status: "inactive" },
+    ],
+  },
+  {
+    key: "system",
+    offers: [
+      { key: "offer1", status: "active" },
+      { key: "offer2", status: "active" },
+      { key: "offer3", status: "active" },
+      { key: "offer4", status: "active" },
+      { key: "offer5", status: "active" },
+      { key: "offer6", status: "inactive" },
+    ],
+  },
+  {
+    key: "mobile",
+    offers: [
+      { key: "offer1", status: "active" },
+      { key: "offer2", status: "active" },
+      { key: "offer3", status: "active" },
+      { key: "offer4", status: "active" },
+      { key: "offer5", status: "active" },
+      { key: "offer6", status: "active" },
+    ],
+  },
+] as const;
+
 const Pricing = () => {
-  const [isMonthly, setIsMonthly] = useState(true);
+  const t = useTranslations("Pricing");
 
   return (
     <section id="pricing" className="relative z-10 py-16 md:py-20 lg:py-28">
       <div className="container">
         <SectionTitle
-          title="Planos e Investimento"
-          paragraph="Oferecemos soluções personalizadas para cada necessidade. Entre em contato para um orçamento sob medida para seu projeto."
+          title={t("title")}
+          paragraph={t("paragraph")}
           center
           width="665px"
         />
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-          <PricingBox
-            packageName="Site Institucional"
-            price="Sob Consulta"
-            duration=""
-            subtitle="Perfeito para empresas que precisam de presença online profissional."
-          >
-            <OfferList text="Design Responsivo" status="active" />
-            <OfferList text="Otimização SEO" status="active" />
-            <OfferList text="Formulário de Contato" status="active" />
-            <OfferList text="Suporte Técnico" status="active" />
-            <OfferList text="Hospedagem Incluída" status="inactive" />
-            <OfferList text="Manutenção Mensal" status="inactive" />
-          </PricingBox>
-          <PricingBox
-            packageName="Sistema Personalizado"
-            price="Sob Consulta"
-            duration=""
-            subtitle="Soluções sob medida para automatizar e otimizar processos do seu negócio."
-          >
-            <OfferList text="Desenvolvimento Customizado" status="active" />
-            <OfferList text="Integração com APIs" status="active" />
-            <OfferList text="Painel Administrativo" status="active" />
-            <OfferList text="Suporte Técnico" status="active" />
-            <OfferList text="Treinamento da Equipe" status="active" />
-            <OfferList text="Manutenção Contínua" status="inactive" />
-          </PricingBox>
-          <PricingBox
-            packageName="Aplicativo Mobile"
-            price="Sob Consulta"
-            duration=""
-            subtitle="Apps nativos ou híbridos para iOS e Android com design moderno e performance."
-          >
-            <OfferList text="iOS e Android" status="active" />
-            <OfferList text="Design Moderno" status="active" />
-            <OfferList text="Integração com Backend" status="active" />
-            <OfferList text="Publicação nas Stores" status="active" />
-            <OfferList text="Suporte e Manutenção" status="active" />
-            <OfferList text="Atualizações Contínuas" status="active" />
-          </PricingBox>
+          {plans.map((plan) => (
+            <PricingBox
+              key={plan.key}
+              packageName={t(`${plan.key}.name`)}
+              price={t("onRequest")}
+              subtitle={t(`${plan.key}.subtitle`)}
+            >
+              {plan.offers.map((offer) => (
+                <OfferList
+                  key={offer.key}
+                  text={t(`${plan.key}.${offer.key}`)}
+                  status={offer.status}
+                />
+              ))}
+            </PricingBox>
+          ))}
         </div>
       </div>
 

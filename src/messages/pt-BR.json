@@ -1,0 +1,226 @@
+{
+  "Metadata": {
+    "defaultTitle": "Stone One - Desenvolvimento de Software de Alta Qualidade",
+    "description": "Transformamos suas ideias em realidade digital. Sites, sistemas, aplicativos e soluções com Inteligência Artificial para impulsionar seu negócio.",
+    "about": {
+      "title": "Sobre Nós",
+      "description": "Conheça a Stone One, especialistas em desenvolvimento de software de alta qualidade."
+    },
+    "contact": {
+      "title": "Contato",
+      "description": "Entre em contato com a Stone One para solicitar um orçamento ou tirar suas dúvidas."
+    }
+  },
+  "Header": {
+    "home": "Início",
+    "services": "Serviços",
+    "contact": "Contato",
+    "requestQuote": "Solicitar Orçamento"
+  },
+  "Hero": {
+    "title": "Desenvolvimento de Software de Alta Qualidade",
+    "subtitle": "Sites, sistemas, aplicativos e soluções com Inteligência Artificial sob medida para o seu negócio. Do primeiro contato à entrega, um parceiro técnico que transforma sua ideia em produto.",
+    "ctaPrimary": "Solicitar Orçamento",
+    "ctaSecondary": "Nossos Serviços"
+  },
+  "Features": {
+    "title": "Nossos Serviços",
+    "paragraph": "Oferecemos soluções completas em desenvolvimento de software para transformar suas ideias em realidade digital.",
+    "sites": {
+      "title": "Desenvolvimento de Sites",
+      "paragraph": "Criamos sites modernos, responsivos e otimizados para conversão. Desde landing pages até e-commerces completos, sempre com foco em performance e experiência do usuário."
+    },
+    "systems": {
+      "title": "Sistemas Personalizados",
+      "paragraph": "Desenvolvemos sistemas sob medida para atender às necessidades específicas do seu negócio. Gestão, automação, integração e muito mais com tecnologia de ponta."
+    },
+    "mobile": {
+      "title": "Aplicativos Mobile",
+      "paragraph": "Desenvolvemos aplicativos nativos e híbridos para iOS e Android. Interfaces intuitivas, performance excepcional e experiência do usuário de primeira classe."
+    },
+    "ai": {
+      "title": "Desenvolvimento com IA",
+      "paragraph": "Levamos Inteligência Artificial para o seu negócio: chatbots e assistentes virtuais, automação inteligente de processos e integração de IA aos sistemas que você já usa."
+    },
+    "design": {
+      "title": "Design Moderno",
+      "paragraph": "Interfaces elegantes e funcionais que encantam seus usuários. Design responsivo, acessível e focado em conversão, sempre alinhado com as melhores práticas de UX/UI."
+    },
+    "support": {
+      "title": "Suporte e Manutenção",
+      "paragraph": "Oferecemos suporte contínuo e manutenção para garantir que seus projetos estejam sempre atualizados, seguros e funcionando perfeitamente."
+    }
+  },
+  "AISection": {
+    "badge": "Inteligência Artificial",
+    "title": "Potencialize seu negócio com IA",
+    "paragraph": "Integramos Inteligência Artificial de forma prática ao seu dia a dia — soluções que economizam tempo, reduzem custos e melhoram o atendimento.",
+    "item1Title": "Automação Inteligente",
+    "item1Text": "Automatize tarefas repetitivas e processos internos com fluxos assistidos por IA, liberando sua equipe para o que realmente importa.",
+    "item2Title": "Chatbots e Atendimento",
+    "item2Text": "Assistentes virtuais que atendem seus clientes 24 horas por dia no site ou no WhatsApp, com a cara da sua empresa.",
+    "item3Title": "IA nos seus Sistemas",
+    "item3Text": "Integramos modelos de IA como ChatGPT e Claude aos sistemas que você já usa: análise de documentos, geração de conteúdo e muito mais.",
+    "cta": "Fale com um especialista"
+  },
+  "Process": {
+    "title": "Como Trabalhamos",
+    "paragraph": "Um processo transparente, do primeiro contato à entrega — você acompanha cada etapa do projeto.",
+    "step1Title": "Descoberta",
+    "step1Text": "Entendemos seu negócio, seus objetivos e o problema a ser resolvido antes de qualquer linha de código.",
+    "step2Title": "Proposta e Escopo",
+    "step2Text": "Você recebe uma proposta clara, com escopo, prazos e investimento definidos. Sem surpresas no meio do caminho.",
+    "step3Title": "Desenvolvimento Iterativo",
+    "step3Text": "Entregas frequentes para você acompanhar a evolução e validar o resultado desde o início.",
+    "step4Title": "Entrega e Suporte",
+    "step4Text": "Publicação, treinamento da equipe e suporte contínuo para o seu projeto seguir evoluindo."
+  },
+  "AboutOne": {
+    "title": "Soluções de Desenvolvimento de Software de Alta Qualidade",
+    "paragraph": "Somos especialistas em transformar ideias em soluções digitais inovadoras. Com anos de experiência, oferecemos desenvolvimento de sites, sistemas, aplicativos e serviços personalizados para impulsionar seu negócio.",
+    "list1": "Código de alta qualidade",
+    "list2": "Tecnologias modernas",
+    "list3": "Suporte contínuo",
+    "list4": "Design responsivo",
+    "list5": "Performance otimizada",
+    "list6": "Soluções personalizadas"
+  },
+  "AboutTwo": {
+    "block1Title": "Código Limpo e Testado",
+    "block1Text": "Desenvolvemos código limpo, bem estruturado e testado, seguindo as melhores práticas da indústria para garantir qualidade, manutenibilidade e escalabilidade.",
+    "block2Title": "Suporte Dedicado",
+    "block2Text": "Oferecemos suporte técnico especializado e manutenção contínua para garantir que seus projetos estejam sempre funcionando perfeitamente.",
+    "block3Title": "Tecnologias Modernas",
+    "block3Text": "Utilizamos as tecnologias mais modernas e eficientes do mercado, garantindo que suas soluções estejam sempre atualizadas e performáticas."
+  },
+  "TechStack": {
+    "title": "Tecnologias que Dominamos",
+    "paragraph": "Trabalhamos com tecnologias modernas e consolidadas no mercado para entregar soluções rápidas, seguras e escaláveis."
+  },
+  "Pricing": {
+    "title": "Planos e Investimento",
+    "paragraph": "Oferecemos soluções personalizadas para cada necessidade. Entre em contato para um orçamento sob medida para seu projeto.",
+    "onRequest": "Sob Consulta",
+    "requestQuote": "Solicitar Orçamento",
+    "site": {
+      "name": "Site Institucional",
+      "subtitle": "Perfeito para empresas que precisam de presença online profissional.",
+      "offer1": "Design Responsivo",
+      "offer2": "Otimização SEO",
+      "offer3": "Formulário de Contato",
+      "offer4": "Suporte Técnico",
+      "offer5": "Hospedagem Incluída",
+      "offer6": "Manutenção Mensal"
+    },
+    "system": {
+      "name": "Sistema Personalizado",
+      "subtitle": "Soluções sob medida para automatizar e otimizar processos do seu negócio.",
+      "offer1": "Desenvolvimento Customizado",
+      "offer2": "Integração com APIs e IA",
+      "offer3": "Painel Administrativo",
+      "offer4": "Suporte Técnico",
+      "offer5": "Treinamento da Equipe",
+      "offer6": "Manutenção Contínua"
+    },
+    "mobile": {
+      "name": "Aplicativo Mobile",
+      "subtitle": "Apps nativos ou híbridos para iOS e Android com design moderno e performance.",
+      "offer1": "iOS e Android",
+      "offer2": "Design Moderno",
+      "offer3": "Integração com Backend",
+      "offer4": "Publicação nas Stores",
+      "offer5": "Suporte e Manutenção",
+      "offer6": "Atualizações Contínuas"
+    }
+  },
+  "FAQ": {
+    "title": "Perguntas Frequentes",
+    "paragraph": "Tire suas dúvidas sobre como funciona trabalhar com a Stone One.",
+    "q1": "Quanto custa um projeto?",
+    "a1": "Cada projeto é único, por isso trabalhamos com orçamento sob consulta. Após entender sua necessidade, enviamos uma proposta clara com escopo, prazo e investimento definidos — sem compromisso e sem surpresas.",
+    "q2": "Quanto tempo leva para desenvolver?",
+    "a2": "Depende da complexidade: um site institucional costuma levar poucas semanas, enquanto sistemas e aplicativos maiores são planejados em etapas com entregas frequentes. O prazo é definido junto com a proposta.",
+    "q3": "O código-fonte é meu?",
+    "a3": "Sim. Ao final do projeto, todo o código-fonte desenvolvido é seu, com documentação e acesso completo. Você nunca fica refém de fornecedor.",
+    "q4": "Vocês dão manutenção depois da entrega?",
+    "a4": "Sim. Oferecemos planos de suporte e manutenção contínua para manter seu projeto atualizado, seguro e evoluindo junto com o seu negócio.",
+    "q5": "Atendem clientes fora do Brasil?",
+    "a5": "Sim. Atendemos clientes no Brasil e no exterior, com comunicação em português ou inglês e reuniões remotas.",
+    "q6": "Vocês trabalham com Inteligência Artificial?",
+    "a6": "Sim. Desenvolvemos chatbots, automações inteligentes e integramos modelos de IA como ChatGPT e Claude a sites e sistemas — tanto em projetos novos quanto em sistemas que você já usa.",
+    "q7": "Como acompanho o andamento do projeto?",
+    "a7": "Trabalhamos com entregas frequentes e comunicação direta: você vê o projeto evoluindo em ambiente de testes e valida cada etapa antes de seguirmos adiante."
+  },
+  "CtaSection": {
+    "title": "Pronto para tirar sua ideia do papel?",
+    "paragraph": "Conte-nos sobre seu projeto e receba uma proposta sem compromisso.",
+    "ctaQuote": "Solicitar Orçamento",
+    "ctaWhatsApp": "Falar no WhatsApp"
+  },
+  "Contact": {
+    "title": "Entre em Contato",
+    "paragraph": "Estamos prontos para transformar sua ideia em realidade. Envie sua mensagem e retornaremos o mais breve possível.",
+    "nameLabel": "Seu Nome",
+    "namePlaceholder": "Digite seu nome",
+    "emailLabel": "Seu Email",
+    "emailPlaceholder": "Digite seu email",
+    "phoneLabel": "Telefone / WhatsApp (opcional)",
+    "phonePlaceholder": "(11) 99999-9999",
+    "projectTypeLabel": "Tipo de Projeto",
+    "projectTypePlaceholder": "Selecione o tipo de projeto",
+    "projectTypeSite": "Site institucional / Landing page",
+    "projectTypeSystem": "Sistema web",
+    "projectTypeMobile": "Aplicativo mobile",
+    "projectTypeAI": "Projeto com Inteligência Artificial",
+    "projectTypeOther": "Não sei ainda / Outro",
+    "messageLabel": "Sua Mensagem",
+    "messagePlaceholder": "Conte um pouco sobre o seu projeto",
+    "submit": "Enviar Mensagem",
+    "sending": "Enviando...",
+    "success": "Mensagem enviada com sucesso! Em breve entraremos em contato.",
+    "errorRequired": "Preencha todos os campos obrigatórios.",
+    "errorEmail": "Digite um email válido.",
+    "errorGeneric": "Ocorreu um erro ao enviar. Tente novamente mais tarde.",
+    "errorConnection": "Ocorreu um erro de conexão. Tente novamente mais tarde.",
+    "infoTitle": "Informações de Contato",
+    "phoneTitle": "Telefone",
+    "addressTitle": "Endereço"
+  },
+  "Footer": {
+    "tagline": "Transformamos ideias em soluções digitais inovadoras. Desenvolvimento de sites, sistemas, aplicativos e soluções com IA para impulsionar seu negócio.",
+    "usefulLinksTitle": "Links Úteis",
+    "home": "Início",
+    "services": "Serviços",
+    "about": "Sobre",
+    "servicesTitle": "Serviços",
+    "serviceSites": "Desenvolvimento de Sites",
+    "serviceSystems": "Sistemas Personalizados",
+    "serviceMobile": "Aplicativos Mobile",
+    "serviceAI": "Desenvolvimento com IA",
+    "supportTitle": "Suporte",
+    "contactUs": "Entre em Contato",
+    "aboutUs": "Sobre Nós",
+    "requestQuote": "Solicitar Orçamento",
+    "rights": "Todos os direitos reservados."
+  },
+  "Breadcrumb": {
+    "home": "Início"
+  },
+  "AboutPage": {
+    "title": "Sobre Nós",
+    "description": "Somos especialistas em transformar ideias em soluções digitais inovadoras. Com anos de experiência, oferecemos desenvolvimento de sites, sistemas, aplicativos e serviços personalizados."
+  },
+  "ContactPage": {
+    "title": "Contato",
+    "description": "Estamos prontos para transformar sua ideia em realidade. Entre em contato conosco e solicite um orçamento personalizado."
+  },
+  "NotFound": {
+    "title": "Página não encontrada",
+    "description": "A página que você procura não existe ou foi movida.",
+    "backHome": "Voltar para o início"
+  },
+  "WhatsApp": {
+    "ariaLabel": "Fale conosco no WhatsApp",
+    "message": "Olá! Vim pelo site da Stone One e gostaria de um orçamento."
+  }
+}

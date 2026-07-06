@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 const Breadcrumb = ({
   pageName,
@@ -7,6 +8,8 @@ const Breadcrumb = ({
   pageName: string;
   description: string;
 }) => {
+  const t = useTranslations("Breadcrumb");
+
   return (
     <>
       <section className="relative z-10 overflow-hidden pt-28 lg:pt-[150px]">
@@ -30,7 +33,7 @@ const Breadcrumb = ({
                       href="/"
                       className="pr-1 text-base font-medium text-body-color hover:text-primary"
                     >
-                      Início
+                      {t("home")}
                     </Link>
                     <span className="mr-3 block h-2 w-2 rotate-45 border-r-2 border-t-2 border-body-color"></span>
                   </li>

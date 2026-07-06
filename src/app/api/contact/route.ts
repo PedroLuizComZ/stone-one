@@ -1,10 +1,25 @@
 import nodemailer from "nodemailer";
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 export async function POST(request: Request) {
-  const { name, email, message } = await request.json();
+  const { name, email, phone, projectType, message } = await request.json();
 
   if (!name || !email || !message) {
-    return new Response(JSON.stringify({ error: "Todos os campos são obrigatórios." }), {
+    return new Response(
+      JSON.stringify({ error: "Todos os campos são obrigatórios." }),
+      { status: 400 },
+    );
+  }
+
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    return new Response(JSON.stringify({ error: "Email inválido." }), {
       status: 400,
     });
   }
@@ -20,19 +35,29 @@ export async function POST(request: Request) {
       },
     });
 
+    const optionalRows = [
+      phone && `<p><strong>Telefone/WhatsApp:</strong> ${escapeHtml(phone)}</p>`,
+      projectType &&
+        `<p><strong>Tipo de projeto:</strong> ${escapeHtml(projectType)}</p>`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
     await transporter.sendMail({
       from: `Contato Site <${process.env.SMTP_USER}>`,
       to: process.env.CONTACT_TO_EMAIL || process.env.SMTP_USER,
       replyTo: email,
       subject: "Novo contato pelo site - Stone One",
-      html: `<p><strong>Nome:</strong> ${name}</p>
-             <p><strong>Email:</strong> ${email}</p>
-             <p><strong>Mensagem:</strong><br/>${message}</p>`,
+      html: `<p><strong>Nome:</strong> ${escapeHtml(name)}</p>
+             <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+             ${optionalRows}
+             <p><strong>Mensagem:</strong><br/>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>`,
     });
 
-    return new Response(JSON.stringify({ message: "Mensagem enviada com sucesso!" }), {
-      status: 200,
-    });
+    return new Response(
+      JSON.stringify({ message: "Mensagem enviada com sucesso!" }),
+      { status: 200 },
+    );
   } catch (error) {
     console.error("Erro ao enviar email:", error);
     return new Response(JSON.stringify({ error: "Erro ao enviar email." }), {

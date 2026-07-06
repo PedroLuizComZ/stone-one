@@ -1,6 +1,11 @@
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 
 const AboutSectionTwo = () => {
+  const t = useTranslations("AboutTwo");
+
+  const blocks = ["block1", "block2", "block3"] as const;
+
   return (
     <section className="py-16 md:py-20 lg:py-28">
       <div className="container">
@@ -26,30 +31,16 @@ const AboutSectionTwo = () => {
           </div>
           <div className="w-full px-4 lg:w-1/2">
             <div className="max-w-[470px]">
-              <div className="mb-9">
-                <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
-                  Código Limpo e Testado
-                </h3>
-                <p className="text-base font-medium leading-relaxed text-body-color sm:text-lg sm:leading-relaxed">
-                  Desenvolvemos código limpo, bem estruturado e testado, seguindo as melhores práticas da indústria para garantir qualidade, manutenibilidade e escalabilidade.
-                </p>
-              </div>
-              <div className="mb-9">
-                <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
-                  Suporte Dedicado
-                </h3>
-                <p className="text-base font-medium leading-relaxed text-body-color sm:text-lg sm:leading-relaxed">
-                  Oferecemos suporte técnico especializado e manutenção contínua para garantir que seus projetos estejam sempre funcionando perfeitamente.
-                </p>
-              </div>
-              <div className="mb-1">
-                <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
-                  Tecnologias Modernas
-                </h3>
-                <p className="text-base font-medium leading-relaxed text-body-color sm:text-lg sm:leading-relaxed">
-                  Utilizamos as tecnologias mais modernas e eficientes do mercado, garantindo que suas soluções estejam sempre atualizadas e performáticas.
-                </p>
-              </div>
+              {blocks.map((block, index) => (
+                <div key={block} className={index === 2 ? "mb-1" : "mb-9"}>
+                  <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
+                    {t(`${block}Title`)}
+                  </h3>
+                  <p className="text-base font-medium leading-relaxed text-body-color sm:text-lg sm:leading-relaxed">
+                    {t(`${block}Text`)}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

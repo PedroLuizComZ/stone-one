@@ -1,10 +1,27 @@
 "use client";
 
+import { sendGAEvent } from "@next/third-parties/google";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+const inputClasses =
+  "border-stroke text-body-color focus:border-primary dark:text-body-color-dark dark:shadow-two dark:focus:border-primary w-full rounded-xs border bg-[#f8f8f8] px-6 py-3 text-base outline-hidden dark:border-transparent dark:bg-[#2C303B] dark:focus:shadow-none";
+
+const projectTypeKeys = [
+  "projectTypeSite",
+  "projectTypeSystem",
+  "projectTypeMobile",
+  "projectTypeAI",
+  "projectTypeOther",
+] as const;
+
 const Contact = () => {
+  const t = useTranslations("Contact");
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [projectType, setProjectType] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState("");
@@ -20,11 +37,11 @@ const Contact = () => {
     setError("");
     setSuccess("");
     if (!name || !email || !message) {
-      setError("Preencha todos os campos.");
+      setError(t("errorRequired"));
       return;
     }
     if (!validateEmail(email)) {
-      setError("Digite um email válido.");
+      setError(t("errorEmail"));
       return;
     }
     setLoading(true);
@@ -32,24 +49,32 @@ const Contact = () => {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          projectType: projectType ? t(projectType as any) : "",
+          message,
+        }),
       });
       const data = await res.json();
       if (res.ok) {
-        setSuccess(
-          "Mensagem enviada com sucesso! Em breve entraremos em contato.",
-        );
+        if (process.env.NEXT_PUBLIC_GA_ID) {
+          sendGAEvent("event", "contact_form_submit", {
+            project_type: projectType || "not_selected",
+          });
+        }
+        setSuccess(t("success"));
         setName("");
         setEmail("");
+        setPhone("");
+        setProjectType("");
         setMessage("");
       } else {
-        setError(
-          data.error ||
-            "Ocorreu um erro ao enviar. Tente novamente mais tarde.",
-        );
+        setError(data.error || t("errorGeneric"));
       }
     } catch {
-      setError("Ocorreu um erro de conexão. Tente novamente mais tarde.");
+      setError(t("errorConnection"));
     } finally {
       setLoading(false);
     }
@@ -66,11 +91,10 @@ const Contact = () => {
               "
             >
               <h2 className="mb-3 text-2xl font-bold text-black sm:text-3xl lg:text-2xl xl:text-3xl dark:text-white">
-                Entre em Contato
+                {t("title")}
               </h2>
               <p className="text-body-color mb-12 text-base font-medium">
-                Estamos prontos para transformar sua ideia em realidade. Envie
-                sua mensagem e retornaremos o mais breve possível.
+                {t("paragraph")}
               </p>
               <form onSubmit={handleSubmit}>
                 {error && (
@@ -90,15 +114,15 @@ const Contact = () => {
                         htmlFor="name"
                         className="text-dark mb-3 block text-sm font-medium dark:text-white"
                       >
-                        Seu Nome
+                        {t("nameLabel")}
                       </label>
                       <input
                         type="text"
                         id="name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Digite seu nome"
-                        className="border-stroke text-body-color focus:border-primary dark:text-body-color-dark dark:shadow-two dark:focus:border-primary w-full rounded-xs border bg-[#f8f8f8] px-6 py-3 text-base outline-hidden dark:border-transparent dark:bg-[#2C303B] dark:focus:shadow-none"
+                        placeholder={t("namePlaceholder")}
+                        className={inputClasses}
                       />
                     </div>
                   </div>
@@ -108,16 +132,57 @@ const Contact = () => {
                         htmlFor="email"
                         className="text-dark mb-3 block text-sm font-medium dark:text-white"
                       >
-                        Seu Email
+                        {t("emailLabel")}
                       </label>
                       <input
                         type="email"
                         id="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="Digite seu email"
-                        className="border-stroke text-body-color focus:border-primary dark:text-body-color-dark dark:shadow-two dark:focus:border-primary w-full rounded-xs border bg-[#f8f8f8] px-6 py-3 text-base outline-hidden dark:border-transparent dark:bg-[#2C303B] dark:focus:shadow-none"
+                        placeholder={t("emailPlaceholder")}
+                        className={inputClasses}
                       />
+                    </div>
+                  </div>
+                  <div className="w-full px-4 md:w-1/2">
+                    <div className="mb-8">
+                      <label
+                        htmlFor="phone"
+                        className="text-dark mb-3 block text-sm font-medium dark:text-white"
+                      >
+                        {t("phoneLabel")}
+                      </label>
+                      <input
+                        type="tel"
+                        id="phone"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder={t("phonePlaceholder")}
+                        className={inputClasses}
+                      />
+                    </div>
+                  </div>
+                  <div className="w-full px-4 md:w-1/2">
+                    <div className="mb-8">
+                      <label
+                        htmlFor="projectType"
+                        className="text-dark mb-3 block text-sm font-medium dark:text-white"
+                      >
+                        {t("projectTypeLabel")}
+                      </label>
+                      <select
+                        id="projectType"
+                        value={projectType}
+                        onChange={(e) => setProjectType(e.target.value)}
+                        className={inputClasses}
+                      >
+                        <option value="">{t("projectTypePlaceholder")}</option>
+                        {projectTypeKeys.map((key) => (
+                          <option key={key} value={key}>
+                            {t(key)}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                   </div>
                   <div className="w-full px-4">
@@ -126,7 +191,7 @@ const Contact = () => {
                         htmlFor="message"
                         className="text-dark mb-3 block text-sm font-medium dark:text-white"
                       >
-                        Sua Mensagem
+                        {t("messageLabel")}
                       </label>
                       <textarea
                         id="message"
@@ -134,8 +199,8 @@ const Contact = () => {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         rows={5}
-                        placeholder="Digite sua mensagem"
-                        className="border-stroke text-body-color focus:border-primary dark:text-body-color-dark dark:shadow-two dark:focus:border-primary w-full resize-none rounded-xs border bg-[#f8f8f8] px-6 py-3 text-base outline-hidden dark:border-transparent dark:bg-[#2C303B] dark:focus:shadow-none"
+                        placeholder={t("messagePlaceholder")}
+                        className={`${inputClasses} resize-none`}
                       ></textarea>
                     </div>
                   </div>
@@ -145,7 +210,7 @@ const Contact = () => {
                       className="bg-primary shadow-submit hover:bg-primary/90 dark:shadow-submit-dark rounded-xs px-9 py-4 text-base font-medium text-white duration-300 disabled:opacity-50"
                       disabled={loading}
                     >
-                      {loading ? "Enviando..." : "Enviar Mensagem"}
+                      {loading ? t("sending") : t("submit")}
                     </button>
                   </div>
                 </div>
@@ -155,7 +220,7 @@ const Contact = () => {
           <div className="w-full px-4 lg:w-4/12 xl:w-5/12">
             <div className="shadow-three dark:bg-gray-dark rounded-xs bg-white px-8 py-11 sm:p-[55px] lg:px-8 xl:p-[55px]">
               <h3 className="mb-6 text-xl font-bold text-black dark:text-white">
-                Informações de Contato
+                {t("infoTitle")}
               </h3>
               <div className="space-y-6">
                 <div className="flex items-start">
@@ -176,7 +241,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="mb-1 text-base font-semibold text-black dark:text-white">
-                      Telefone
+                      {t("phoneTitle")}
                     </h4>
 
                     <a
@@ -206,7 +271,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="mb-1 text-base font-semibold text-black dark:text-white">
-                      Endereço
+                      {t("addressTitle")}
                     </h4>
                     <p className="text-body-color dark:text-body-color-dark text-base">
                       R. Onze de Junho, Centro, 289 AP 121

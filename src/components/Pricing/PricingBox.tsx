@@ -1,47 +1,36 @@
-import { useRouter } from "next/navigation";
+"use client";
+
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 const PricingBox = (props: {
   price: string;
-  duration: string;
   packageName: string;
   subtitle: string;
   children: React.ReactNode;
 }) => {
-  const { price, duration, packageName, subtitle, children } = props;
-
-  const router = useRouter();
-  const handleClick = () => {
-    router.push('/contact')
-  };
+  const { price, packageName, subtitle, children } = props;
+  const t = useTranslations("Pricing");
 
   return (
     <div className="w-full">
       <div className="shadow-three hover:shadow-one dark:bg-gray-dark dark:shadow-two dark:hover:shadow-gray-dark relative z-10 rounded-xs bg-white px-8 py-10">
-        <div className="flex items-center justify-between">
-          <h4 className="text-dark mb-2 text-xl font-bold dark:text-white">
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <h4 className="text-dark text-xl font-bold dark:text-white">
             {packageName}
           </h4>
-          <h3 className="price mb-2 text-[32px] font-bold text-black dark:text-white">
-            {price.includes("Sob") ? (
-              <span className="amount text-lg">{price}</span>
-            ) : (
-              <>
-                R$ <span className="amount">{price}</span>
-                <span className="time text-body-color text-lg font-medium">
-                  /{duration}
-                </span>
-              </>
-            )}
-          </h3>
+          <span className="bg-primary/10 text-primary rounded-full px-3 py-1 text-sm font-semibold whitespace-nowrap">
+            {price}
+          </span>
         </div>
         <p className="text-body-color mb-7 text-base">{subtitle}</p>
         <div className="border-body-color/10 mb-8 border-b pb-8 dark:border-white/10">
-          <button
-            onClick={handleClick}
-            className="bg-primary/80 hover:shadow-signUp cursor-pointer flex w-full items-center justify-center rounded-xs p-3 text-base font-semibold text-white transition duration-300 ease-in-out"
+          <Link
+            href="/contact"
+            className="bg-primary/80 hover:shadow-signUp flex w-full cursor-pointer items-center justify-center rounded-xs p-3 text-base font-semibold text-white transition duration-300 ease-in-out"
           >
-            Solicitar Orçamento
-          </button>
+            {t("requestQuote")}
+          </Link>
         </div>
         <div>{children}</div>
         <div className="absolute right-0 bottom-0 z-[-1]">

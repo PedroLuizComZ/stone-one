@@ -1,0 +1,226 @@
+{
+  "Metadata": {
+    "defaultTitle": "Stone One - High-Quality Software Development",
+    "description": "We turn your ideas into digital reality. Websites, systems, mobile apps and AI-powered solutions to boost your business.",
+    "about": {
+      "title": "About Us",
+      "description": "Meet Stone One, specialists in high-quality software development."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Get in touch with Stone One to request a quote or ask any questions."
+    }
+  },
+  "Header": {
+    "home": "Home",
+    "services": "Services",
+    "contact": "Contact",
+    "requestQuote": "Request a Quote"
+  },
+  "Hero": {
+    "title": "High-Quality Software Development",
+    "subtitle": "Websites, systems, mobile apps and AI-powered solutions tailored to your business. From first contact to delivery, a technical partner that turns your idea into a product.",
+    "ctaPrimary": "Request a Quote",
+    "ctaSecondary": "Our Services"
+  },
+  "Features": {
+    "title": "Our Services",
+    "paragraph": "We offer complete software development solutions to turn your ideas into digital reality.",
+    "sites": {
+      "title": "Website Development",
+      "paragraph": "We build modern, responsive, conversion-optimized websites. From landing pages to full e-commerce, always focused on performance and user experience."
+    },
+    "systems": {
+      "title": "Custom Systems",
+      "paragraph": "We develop tailor-made systems for your business needs. Management, automation, integrations and much more with cutting-edge technology."
+    },
+    "mobile": {
+      "title": "Mobile Apps",
+      "paragraph": "We build native and hybrid apps for iOS and Android. Intuitive interfaces, exceptional performance and first-class user experience."
+    },
+    "ai": {
+      "title": "AI Development",
+      "paragraph": "We bring Artificial Intelligence to your business: chatbots and virtual assistants, intelligent process automation and AI integration into the systems you already use."
+    },
+    "design": {
+      "title": "Modern Design",
+      "paragraph": "Elegant, functional interfaces that delight your users. Responsive, accessible, conversion-focused design aligned with UX/UI best practices."
+    },
+    "support": {
+      "title": "Support & Maintenance",
+      "paragraph": "We provide ongoing support and maintenance to keep your projects up to date, secure and running smoothly."
+    }
+  },
+  "AISection": {
+    "badge": "Artificial Intelligence",
+    "title": "Boost your business with AI",
+    "paragraph": "We integrate Artificial Intelligence into your daily operations in a practical way — solutions that save time, cut costs and improve customer service.",
+    "item1Title": "Intelligent Automation",
+    "item1Text": "Automate repetitive tasks and internal processes with AI-assisted workflows, freeing your team for what really matters.",
+    "item2Title": "Chatbots & Customer Service",
+    "item2Text": "Virtual assistants that serve your customers 24/7 on your website or WhatsApp, fully branded for your company.",
+    "item3Title": "AI in Your Systems",
+    "item3Text": "We integrate AI models such as ChatGPT and Claude into the systems you already use: document analysis, content generation and much more.",
+    "cta": "Talk to a specialist"
+  },
+  "Process": {
+    "title": "How We Work",
+    "paragraph": "A transparent process from first contact to delivery — you follow every step of the project.",
+    "step1Title": "Discovery",
+    "step1Text": "We understand your business, your goals and the problem to be solved before writing a single line of code.",
+    "step2Title": "Proposal & Scope",
+    "step2Text": "You receive a clear proposal with defined scope, timeline and investment. No surprises along the way.",
+    "step3Title": "Iterative Development",
+    "step3Text": "Frequent deliveries so you can follow progress and validate results from day one.",
+    "step4Title": "Delivery & Support",
+    "step4Text": "Launch, team training and ongoing support so your project keeps evolving."
+  },
+  "AboutOne": {
+    "title": "High-Quality Software Development Solutions",
+    "paragraph": "We specialize in turning ideas into innovative digital solutions. With years of experience, we deliver websites, systems, apps and custom services to boost your business.",
+    "list1": "High-quality code",
+    "list2": "Modern technologies",
+    "list3": "Ongoing support",
+    "list4": "Responsive design",
+    "list5": "Optimized performance",
+    "list6": "Custom solutions"
+  },
+  "AboutTwo": {
+    "block1Title": "Clean, Tested Code",
+    "block1Text": "We write clean, well-structured, tested code following industry best practices to ensure quality, maintainability and scalability.",
+    "block2Title": "Dedicated Support",
+    "block2Text": "We provide specialized technical support and continuous maintenance to keep your projects running smoothly at all times.",
+    "block3Title": "Modern Technologies",
+    "block3Text": "We use the most modern and efficient technologies on the market, keeping your solutions up to date and performant."
+  },
+  "TechStack": {
+    "title": "Technologies We Master",
+    "paragraph": "We work with modern, market-proven technologies to deliver fast, secure and scalable solutions."
+  },
+  "Pricing": {
+    "title": "Plans & Investment",
+    "paragraph": "We offer custom solutions for every need. Get in touch for a quote tailored to your project.",
+    "onRequest": "On Request",
+    "requestQuote": "Request a Quote",
+    "site": {
+      "name": "Business Website",
+      "subtitle": "Perfect for companies that need a professional online presence.",
+      "offer1": "Responsive Design",
+      "offer2": "SEO Optimization",
+      "offer3": "Contact Form",
+      "offer4": "Technical Support",
+      "offer5": "Hosting Included",
+      "offer6": "Monthly Maintenance"
+    },
+    "system": {
+      "name": "Custom System",
+      "subtitle": "Tailor-made solutions to automate and streamline your business processes.",
+      "offer1": "Custom Development",
+      "offer2": "API & AI Integrations",
+      "offer3": "Admin Dashboard",
+      "offer4": "Technical Support",
+      "offer5": "Team Training",
+      "offer6": "Ongoing Maintenance"
+    },
+    "mobile": {
+      "name": "Mobile App",
+      "subtitle": "Native or hybrid apps for iOS and Android with modern design and performance.",
+      "offer1": "iOS & Android",
+      "offer2": "Modern Design",
+      "offer3": "Backend Integration",
+      "offer4": "Store Publishing",
+      "offer5": "Support & Maintenance",
+      "offer6": "Continuous Updates"
+    }
+  },
+  "FAQ": {
+    "title": "Frequently Asked Questions",
+    "paragraph": "Learn how working with Stone One works.",
+    "q1": "How much does a project cost?",
+    "a1": "Every project is unique, so pricing is quote-based. After understanding your needs, we send a clear proposal with defined scope, timeline and investment — no strings attached and no surprises.",
+    "q2": "How long does development take?",
+    "a2": "It depends on complexity: a business website usually takes a few weeks, while larger systems and apps are planned in stages with frequent deliveries. The timeline is defined together with the proposal.",
+    "q3": "Do I own the source code?",
+    "a3": "Yes. At the end of the project, all source code is yours, with documentation and full access. You are never locked into a vendor.",
+    "q4": "Do you provide maintenance after delivery?",
+    "a4": "Yes. We offer ongoing support and maintenance plans to keep your project updated, secure and evolving with your business.",
+    "q5": "Do you work with international clients?",
+    "a5": "Yes. We serve clients in Brazil and abroad, communicating in Portuguese or English through remote meetings.",
+    "q6": "Do you work with Artificial Intelligence?",
+    "a6": "Yes. We build chatbots and intelligent automations, and integrate AI models such as ChatGPT and Claude into websites and systems — both new projects and systems you already use.",
+    "q7": "How do I follow the project's progress?",
+    "a7": "We work with frequent deliveries and direct communication: you see the project evolving in a staging environment and validate each stage before we move forward."
+  },
+  "CtaSection": {
+    "title": "Ready to bring your idea to life?",
+    "paragraph": "Tell us about your project and get a no-obligation proposal.",
+    "ctaQuote": "Request a Quote",
+    "ctaWhatsApp": "Chat on WhatsApp"
+  },
+  "Contact": {
+    "title": "Get in Touch",
+    "paragraph": "We are ready to turn your idea into reality. Send us a message and we will get back to you as soon as possible.",
+    "nameLabel": "Your Name",
+    "namePlaceholder": "Enter your name",
+    "emailLabel": "Your Email",
+    "emailPlaceholder": "Enter your email",
+    "phoneLabel": "Phone / WhatsApp (optional)",
+    "phonePlaceholder": "+1 (555) 000-0000",
+    "projectTypeLabel": "Project Type",
+    "projectTypePlaceholder": "Select the project type",
+    "projectTypeSite": "Business website / Landing page",
+    "projectTypeSystem": "Web system",
+    "projectTypeMobile": "Mobile app",
+    "projectTypeAI": "AI project",
+    "projectTypeOther": "Not sure yet / Other",
+    "messageLabel": "Your Message",
+    "messagePlaceholder": "Tell us a bit about your project",
+    "submit": "Send Message",
+    "sending": "Sending...",
+    "success": "Message sent successfully! We will get back to you soon.",
+    "errorRequired": "Please fill in all required fields.",
+    "errorEmail": "Please enter a valid email.",
+    "errorGeneric": "Something went wrong while sending. Please try again later.",
+    "errorConnection": "A connection error occurred. Please try again later.",
+    "infoTitle": "Contact Information",
+    "phoneTitle": "Phone",
+    "addressTitle": "Address"
+  },
+  "Footer": {
+    "tagline": "We turn ideas into innovative digital solutions. Websites, systems, mobile apps and AI-powered solutions to boost your business.",
+    "usefulLinksTitle": "Useful Links",
+    "home": "Home",
+    "services": "Services",
+    "about": "About",
+    "servicesTitle": "Services",
+    "serviceSites": "Website Development",
+    "serviceSystems": "Custom Systems",
+    "serviceMobile": "Mobile Apps",
+    "serviceAI": "AI Development",
+    "supportTitle": "Support",
+    "contactUs": "Get in Touch",
+    "aboutUs": "About Us",
+    "requestQuote": "Request a Quote",
+    "rights": "All rights reserved."
+  },
+  "Breadcrumb": {
+    "home": "Home"
+  },
+  "AboutPage": {
+    "title": "About Us",
+    "description": "We specialize in turning ideas into innovative digital solutions. With years of experience, we deliver websites, systems, apps and custom services."
+  },
+  "ContactPage": {
+    "title": "Contact",
+    "description": "We are ready to turn your idea into reality. Get in touch and request a custom quote."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Back to home"
+  },
+  "WhatsApp": {
+    "ariaLabel": "Chat with us on WhatsApp",
+    "message": "Hi! I found Stone One's website and I would like a quote."
+  }
+}

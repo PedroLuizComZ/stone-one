@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import SectionTitle from "../Common/SectionTitle";
 
@@ -8,6 +9,8 @@ const checkIcon = (
 );
 
 const AboutSectionOne = () => {
+  const t = useTranslations("AboutOne");
+
   const List = ({ text }) => (
     <p className="text-body-color mb-5 flex items-center text-lg font-medium">
       <span className="bg-primary/10 text-primary mr-4 flex h-[30px] w-[30px] items-center justify-center rounded-md">
@@ -24,8 +27,8 @@ const AboutSectionOne = () => {
           <div className="-mx-4 flex flex-wrap items-center">
             <div className="w-full px-4 lg:w-1/2">
               <SectionTitle
-                title="Soluções de Desenvolvimento de Software de Alta Qualidade"
-                paragraph="Somos especialistas em transformar ideias em soluções digitais inovadoras. Com anos de experiência, oferecemos desenvolvimento de sites, sistemas, aplicativos e serviços personalizados para impulsionar seu negócio."
+                title={t("title")}
+                paragraph={t("paragraph")}
                 mb="44px"
               />
 
@@ -35,15 +38,15 @@ const AboutSectionOne = () => {
               >
                 <div className="mx-[-12px] flex flex-wrap">
                   <div className="w-full px-3 sm:w-1/2 lg:w-full xl:w-1/2">
-                    <List text="Código de alta qualidade" />
-                    <List text="Tecnologias modernas" />
-                    <List text="Suporte contínuo" />
+                    <List text={t("list1")} />
+                    <List text={t("list2")} />
+                    <List text={t("list3")} />
                   </div>
 
                   <div className="w-full px-3 sm:w-1/2 lg:w-full xl:w-1/2">
-                    <List text="Design responsivo" />
-                    <List text="Performance otimizada" />
-                    <List text="Soluções personalizadas" />
+                    <List text={t("list4")} />
+                    <List text={t("list5")} />
+                    <List text={t("list6")} />
                   </div>
                 </div>
               </div>
