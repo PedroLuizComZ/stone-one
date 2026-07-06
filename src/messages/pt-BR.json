@@ -94,8 +94,32 @@
     "block3Text": "Utilizamos as tecnologias mais modernas e eficientes do mercado, garantindo que suas soluções estejam sempre atualizadas e performáticas."
   },
   "TechStack": {
-    "title": "Tecnologias que Dominamos",
-    "paragraph": "Trabalhamos com tecnologias modernas e consolidadas no mercado para entregar soluções rápidas, seguras e escaláveis."
+    "title": "Tecnologia a Serviço do seu Negócio",
+    "paragraph": "Você não precisa entender de tecnologia — isso é com a gente. Usamos ferramentas modernas e consolidadas no mercado, e aqui está o que cada uma entrega para o seu projeto.",
+    "web": {
+      "title": "Sites e Sistemas Web",
+      "text": "Interfaces rápidas, modernas e que funcionam bem em qualquer tela — do celular ao desktop."
+    },
+    "backend": {
+      "title": "Motor do Sistema",
+      "text": "A engrenagem segura que processa dados e regras de negócio por trás do que você vê."
+    },
+    "data": {
+      "title": "Bancos de Dados",
+      "text": "Suas informações organizadas, protegidas e sempre disponíveis quando você precisar."
+    },
+    "cloud": {
+      "title": "Nuvem e Infraestrutura",
+      "text": "Seu sistema no ar 24 horas por dia, pronto para crescer junto com o seu negócio."
+    },
+    "mobile": {
+      "title": "Aplicativos Mobile",
+      "text": "Um único desenvolvimento que vira aplicativo tanto no iPhone quanto no Android."
+    },
+    "ai": {
+      "title": "Inteligência Artificial",
+      "text": "Assistentes e automações com os melhores modelos de IA do mercado, como ChatGPT e Claude."
+    }
   },
   "Pricing": {
     "title": "Planos e Investimento",

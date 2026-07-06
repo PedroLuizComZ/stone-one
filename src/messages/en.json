@@ -94,8 +94,32 @@
     "block3Text": "We use the most modern and efficient technologies on the market, keeping your solutions up to date and performant."
   },
   "TechStack": {
-    "title": "Technologies We Master",
-    "paragraph": "We work with modern, market-proven technologies to deliver fast, secure and scalable solutions."
+    "title": "Technology Working for Your Business",
+    "paragraph": "You don't need to understand technology — that's our job. We use modern, market-proven tools, and here is what each one delivers for your project.",
+    "web": {
+      "title": "Websites & Web Systems",
+      "text": "Fast, modern interfaces that work well on any screen — from phone to desktop."
+    },
+    "backend": {
+      "title": "System Engine",
+      "text": "The secure machinery that processes data and business rules behind what you see."
+    },
+    "data": {
+      "title": "Databases",
+      "text": "Your information organized, protected and always available when you need it."
+    },
+    "cloud": {
+      "title": "Cloud & Infrastructure",
+      "text": "Your system online 24/7, ready to grow together with your business."
+    },
+    "mobile": {
+      "title": "Mobile Apps",
+      "text": "A single development effort that becomes an app on both iPhone and Android."
+    },
+    "ai": {
+      "title": "Artificial Intelligence",
+      "text": "Assistants and automations powered by the best AI models on the market, such as ChatGPT and Claude."
+    }
   },
   "Pricing": {
     "title": "Plans & Investment",

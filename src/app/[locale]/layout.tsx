@@ -67,7 +67,10 @@ export default async function RootLayout({
 
   return (
     <html suppressHydrationWarning lang={locale}>
-      <body className={`bg-[#FCFCFC] dark:bg-black ${inter.className}`}>
+      <body
+        suppressHydrationWarning
+        className={`bg-[#FCFCFC] dark:bg-black ${inter.className}`}
+      >
         <JsonLd />
         <NextIntlClientProvider>
           <Providers>
