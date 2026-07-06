@@ -1,3 +1,5 @@
+import { useRouter } from "next/navigation";
+
 const PricingBox = (props: {
   price: string;
   duration: string;
@@ -6,6 +8,11 @@ const PricingBox = (props: {
   children: React.ReactNode;
 }) => {
   const { price, duration, packageName, subtitle, children } = props;
+
+  const router = useRouter();
+  const handleClick = () => {
+    router.push('/contact')
+  };
 
   return (
     <div className="w-full">
@@ -29,7 +36,10 @@ const PricingBox = (props: {
         </div>
         <p className="text-body-color mb-7 text-base">{subtitle}</p>
         <div className="border-body-color/10 mb-8 border-b pb-8 dark:border-white/10">
-          <button className="bg-primary/80 hover:shadow-signUp flex w-full items-center justify-center rounded-xs p-3 text-base font-semibold text-white transition duration-300 ease-in-out">
+          <button
+            onClick={handleClick}
+            className="bg-primary/80 hover:shadow-signUp cursor-pointer flex w-full items-center justify-center rounded-xs p-3 text-base font-semibold text-white transition duration-300 ease-in-out"
+          >
             Solicitar Orçamento
           </button>
         </div>
