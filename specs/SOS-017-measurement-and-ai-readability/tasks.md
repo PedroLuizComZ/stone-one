@@ -13,7 +13,7 @@ lives in this file and in the code comments; no separate `design.md`.
       `source: contact_form`. The `CtaSection` lives on the home page only; the service pages' CTA
       goes to `/contact`, so it is measured by the form.
 - [x] **T3 — GA step-by-step** (R2.3) — `./ga-setup.md`. R2.1/R2.2 themselves are the owner's.
-- [ ] **T4 — `sameAs`** (R3.1, R3.2) — `SAME_AS` in `JsonLd.tsx`, empty and omitted until the
+- [x] **T4 — `sameAs`** (R3.1, R3.2) — 2026-11-30: Instagram only; no LinkedIn yet (add it, and the Google Business Profile, when they exist). Was: `SAME_AS` in `JsonLd.tsx`, empty and omitted until the
       owner sends the profile URLs (R0). **Blocked on R0.**
 - [x] **T5 — Description** (R3.3, R3.4) — `ORGANIZATION_DESCRIPTION` in `seo.ts`, read by the
       JSON-LD and `/llms.txt`; `@id` unchanged.

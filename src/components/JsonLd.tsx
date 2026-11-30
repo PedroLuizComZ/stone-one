@@ -9,7 +9,7 @@ export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
  * and the LinkedIn into one entity. Only URLs the owner confirmed (R0.2): a guessed one tells the
  * machine the wrong thing. Empty means the property is left out (R3.2).
  */
-export const SAME_AS: string[] = [];
+export const SAME_AS: string[] = ["https://www.instagram.com/stoneoneti/"];
 
 const organization = {
   "@context": "https://schema.org",
