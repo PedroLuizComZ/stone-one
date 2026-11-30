@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   isLinkableIn,
   isPtOnly,
+  localizedPathnames,
   ogLocale,
   pageAlternates,
+  publicUrl,
   SITE_ROUTES,
 } from "./seo";
 
@@ -27,9 +29,11 @@ describe("pageAlternates — pages that already exist (E1)", () => {
     }
   }
 
-  it("should canonicalise pt-BR to the unprefixed URL and en to /en", () => {
+  // SOS-018 changed the Portuguese URLs on purpose (/about → /sobre, /contact → /contato); the
+  // snapshots were re-recorded then. English is untouched.
+  it("should canonicalise pt-BR to the unprefixed Portuguese URL and en to /en", () => {
     expect(pageAlternates("pt-BR", "/about").canonical).toBe(
-      "https://stoneoneti.com/about",
+      "https://stoneoneti.com/sobre",
     );
     expect(pageAlternates("en", "/about").canonical).toBe(
       "https://stoneoneti.com/en/about",
@@ -38,7 +42,7 @@ describe("pageAlternates — pages that already exist (E1)", () => {
 
   it("should point x-default at the Portuguese URL", () => {
     expect(pageAlternates("en", "/contact").languages?.["x-default"]).toBe(
-      "https://stoneoneti.com/contact",
+      "https://stoneoneti.com/contato",
     );
   });
 
@@ -120,5 +124,32 @@ describe("isLinkableIn", () => {
   it("should keep the Portuguese-only pages linkable in Portuguese", () => {
     expect(isLinkableIn("pt-BR", "/sistemas-sob-medida")).toBe(true);
     expect(isLinkableIn("pt-BR", "/integracao-de-sistemas")).toBe(true);
+  });
+});
+
+describe("SOS-018 — Portuguese URLs in Portuguese", () => {
+  it("serves the Portuguese pages at Portuguese slugs and English at the internal path", () => {
+    expect(publicUrl("pt-BR", "/contact")).toBe("https://stoneoneti.com/contato");
+    expect(publicUrl("pt-BR", "/about")).toBe("https://stoneoneti.com/sobre");
+    expect(publicUrl("en", "/contact")).toBe("https://stoneoneti.com/en/contact");
+    expect(publicUrl("pt-BR", "/sistemas-sob-medida")).toBe(
+      "https://stoneoneti.com/sistemas-sob-medida",
+    );
+    expect(publicUrl("pt-BR", "")).toBe("https://stoneoneti.com/");
+  });
+
+  it("gives next-intl one entry per route, localised only where the slug differs", () => {
+    expect(localizedPathnames()).toEqual({
+      "/": "/",
+      "/about": { "pt-BR": "/sobre", en: "/about" },
+      "/contact": { "pt-BR": "/contato", en: "/contact" },
+      "/sistemas-sob-medida": "/sistemas-sob-medida",
+      "/integracao-de-sistemas": "/integracao-de-sistemas",
+    });
+  });
+
+  it("never gives two routes the same Portuguese URL", () => {
+    const urls = SITE_ROUTES.map(({ path }) => publicUrl("pt-BR", path));
+    expect(new Set(urls).size).toBe(urls.length);
   });
 });

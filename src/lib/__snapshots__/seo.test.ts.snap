@@ -27,19 +27,19 @@ exports[`pageAlternates — pages that already exist (E1) > should keep emitting
   "canonical": "https://stoneoneti.com/en/about",
   "languages": {
     "en": "https://stoneoneti.com/en/about",
-    "pt-BR": "https://stoneoneti.com/about",
-    "x-default": "https://stoneoneti.com/about",
+    "pt-BR": "https://stoneoneti.com/sobre",
+    "x-default": "https://stoneoneti.com/sobre",
   },
 }
 `;
 
 exports[`pageAlternates — pages that already exist (E1) > should keep emitting today's alternates for "/about" in pt-BR 1`] = `
 {
-  "canonical": "https://stoneoneti.com/about",
+  "canonical": "https://stoneoneti.com/sobre",
   "languages": {
     "en": "https://stoneoneti.com/en/about",
-    "pt-BR": "https://stoneoneti.com/about",
-    "x-default": "https://stoneoneti.com/about",
+    "pt-BR": "https://stoneoneti.com/sobre",
+    "x-default": "https://stoneoneti.com/sobre",
   },
 }
 `;
@@ -49,19 +49,19 @@ exports[`pageAlternates — pages that already exist (E1) > should keep emitting
   "canonical": "https://stoneoneti.com/en/contact",
   "languages": {
     "en": "https://stoneoneti.com/en/contact",
-    "pt-BR": "https://stoneoneti.com/contact",
-    "x-default": "https://stoneoneti.com/contact",
+    "pt-BR": "https://stoneoneti.com/contato",
+    "x-default": "https://stoneoneti.com/contato",
   },
 }
 `;
 
 exports[`pageAlternates — pages that already exist (E1) > should keep emitting today's alternates for "/contact" in pt-BR 1`] = `
 {
-  "canonical": "https://stoneoneti.com/contact",
+  "canonical": "https://stoneoneti.com/contato",
   "languages": {
     "en": "https://stoneoneti.com/en/contact",
-    "pt-BR": "https://stoneoneti.com/contact",
-    "x-default": "https://stoneoneti.com/contact",
+    "pt-BR": "https://stoneoneti.com/contato",
+    "x-default": "https://stoneoneti.com/contato",
   },
 }
 `;

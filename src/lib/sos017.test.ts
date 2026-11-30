@@ -3,7 +3,7 @@ import en from "../messages/en.json";
 import ptBR from "../messages/pt-BR.json";
 import { contactEventParams } from "./analytics";
 import { buildLlmsTxt, PAGE_META } from "./llms";
-import { ORGANIZATION_DESCRIPTION, SITE_ROUTES, SITE_URL } from "./seo";
+import { ORGANIZATION_DESCRIPTION, publicUrl, SITE_ROUTES } from "./seo";
 import { FALLBACK_MESSAGE_KEY, whatsappHref, whatsappMessageKey } from "./whatsapp";
 
 describe("SOS-017 R1 — contact event parameters", () => {
@@ -35,7 +35,8 @@ describe("SOS-017 R1 — contact event parameters", () => {
   });
 });
 
-type Messages = Record<string, Record<string, string>>;
+/** The WhatsApp namespace of a message file, typed loosely enough to index by computed key. */
+const wa = (messages: unknown) => (messages as { WhatsApp: Record<string, string> }).WhatsApp;
 
 describe("SOS-017 R6 — WhatsApp message per page", () => {
   it.each(SITE_ROUTES.map((r) => [r.path || "/", r] as const))(
@@ -43,8 +44,8 @@ describe("SOS-017 R6 — WhatsApp message per page", () => {
     (_label, route) => {
       const key = whatsappMessageKey(route.path);
       expect(key).not.toBe(FALLBACK_MESSAGE_KEY);
-      expect((ptBR as Messages).WhatsApp[key]).toBeTruthy();
-      if (!route.ptOnly) expect((en as Messages).WhatsApp[key]).toBeTruthy();
+      expect(wa(ptBR)[key]).toBeTruthy();
+      if (!route.ptOnly) expect(wa(en)[key]).toBeTruthy();
     },
   );
 
@@ -54,8 +55,8 @@ describe("SOS-017 R6 — WhatsApp message per page", () => {
 
   it("R6.2 — an unknown page falls back to the generic message", () => {
     expect(whatsappMessageKey("/nao-existe")).toBe(FALLBACK_MESSAGE_KEY);
-    expect((ptBR as Messages).WhatsApp[FALLBACK_MESSAGE_KEY]).toBeTruthy();
-    expect((en as Messages).WhatsApp[FALLBACK_MESSAGE_KEY]).toBeTruthy();
+    expect(wa(ptBR)[FALLBACK_MESSAGE_KEY]).toBeTruthy();
+    expect(wa(en)[FALLBACK_MESSAGE_KEY]).toBeTruthy();
   });
 
   it("builds a wa.me link with the text encoded", () => {
@@ -68,9 +69,8 @@ describe("SOS-017 R6 — WhatsApp message per page", () => {
 describe("SOS-017 R4 — /llms.txt", () => {
   const text = buildLlmsTxt(ptBR, ORGANIZATION_DESCRIPTION);
 
-  it.each(SITE_ROUTES.map((r) => [r.path || "/"] as const))("lists %s", (path) => {
-    const url = `${SITE_URL}${path}`;
-    expect(text).toContain(`](${url}):`);
+  it.each(SITE_ROUTES.map((r) => [r.path || "/", r.path] as const))("lists %s", (_label, path) => {
+    expect(text).toContain(`](${publicUrl("pt-BR", path)}):`);
   });
 
   it("every route has a PAGE_META entry (a new page cannot be forgotten)", () => {

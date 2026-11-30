@@ -1,4 +1,4 @@
-import { SITE_ROUTES, SITE_URL } from "./seo";
+import { publicUrl, SITE_ROUTES } from "./seo";
 import { WHATSAPP_NUMBER } from "./whatsapp";
 
 /**
@@ -47,7 +47,7 @@ export function buildLlmsTxt(messages: Messages, summary: string): string {
   const pages = SITE_ROUTES.map(({ path }) => {
     const meta = PAGE_META[path];
     if (!meta) throw new Error(`llms.txt: no PAGE_META entry for route "${path}"`);
-    const url = `${SITE_URL}${path || "/"}`;
+    const url = publicUrl("pt-BR", path);
     return `- [${lookup(messages, meta.title)}](${url}): ${lookup(messages, meta.description)}`;
   });
 
@@ -63,7 +63,7 @@ export function buildLlmsTxt(messages: Messages, summary: string): string {
     "## Contato",
     "",
     `- [WhatsApp](https://wa.me/${WHATSAPP_NUMBER})`,
-    `- [Formulário de contato](${SITE_URL}/contact)`,
+    `- [Formulário de contato](${publicUrl("pt-BR", "/contact")})`,
     "",
   ].join("\n");
 }

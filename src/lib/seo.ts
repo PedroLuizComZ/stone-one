@@ -16,19 +16,50 @@ export const ORGANIZATION_DESCRIPTION =
  * alternates deny and the switcher links anyway.
  */
 export interface SiteRoute {
-  /** "" for the home page, "/about", "/sistemas-sob-medida"… */
+  /**
+   * The internal pathname: the folder under `src/app/[locale]` and what `Link`/`usePathname` use.
+   * "" for the home page, "/about", "/sistemas-sob-medida"… It is also the English URL.
+   */
   path: string;
+  /**
+   * SOS-018 — the public Portuguese URL when it differs from `path` ("/contact" is served at
+   * "/contato"). Absent means the Portuguese URL is `path` itself.
+   */
+  pt?: string;
   /** The page exists in Portuguese and has no English counterpart. */
   ptOnly?: boolean;
 }
 
 export const SITE_ROUTES: SiteRoute[] = [
   { path: "" },
-  { path: "/about" },
-  { path: "/contact" },
+  { path: "/about", pt: "/sobre" },
+  { path: "/contact", pt: "/contato" },
   { path: "/sistemas-sob-medida", ptOnly: true },
   { path: "/integracao-de-sistemas", ptOnly: true },
 ];
+
+/**
+ * SOS-018 — the public URL of an internal path in a locale. Portuguese is unprefixed and uses the
+ * route's `pt` slug; English is `/en` + the internal path. Unknown paths pass through unchanged.
+ */
+export function publicUrl(locale: string, path: string): string {
+  if (locale === "en") return `${SITE_URL}/en${path}`;
+  const route = SITE_ROUTES.find((r) => r.path === path);
+  return `${SITE_URL}${(route?.pt ?? path) || "/"}`;
+}
+
+/**
+ * SOS-018 — the `pathnames` table next-intl needs, derived from SITE_ROUTES so the router and the
+ * sitemap cannot disagree about a URL. Keys are internal paths ("/" for the home page).
+ */
+export function localizedPathnames(): Record<string, string | { "pt-BR": string; en: string }> {
+  return Object.fromEntries(
+    SITE_ROUTES.map(({ path, pt }) => [
+      path || "/",
+      pt ? { "pt-BR": pt, en: path } : path || "/",
+    ]),
+  );
+}
 
 /** Whether a path is one of the Portuguese-only pages. Unknown paths are not. */
 export function isPtOnly(path: string): boolean {
@@ -51,8 +82,8 @@ export function isLinkableIn(locale: string, path: string): boolean {
 }
 
 export function pageAlternates(locale: string, path: string) {
-  const ptUrl = `${SITE_URL}${path || "/"}`;
-  const enUrl = `${SITE_URL}/en${path}`;
+  const ptUrl = publicUrl("pt-BR", path);
+  const enUrl = publicUrl("en", path);
 
   // A pt-only page gets a canonical and nothing else: advertising an English alternate that
   // answers 404 is worse than advertising none (R2.3).

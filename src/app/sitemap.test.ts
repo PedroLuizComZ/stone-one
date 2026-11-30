@@ -1,7 +1,7 @@
 import { readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { SITE_ROUTES } from "@/lib/seo";
+import { publicUrl, SITE_ROUTES } from "@/lib/seo";
 import sitemap from "./sitemap";
 
 const APP_DIR = join(process.cwd(), "src", "app", "[locale]");
@@ -14,7 +14,7 @@ describe("sitemap (E7)", () => {
 
   it("should list the Portuguese URL of every route", () => {
     for (const { path } of SITE_ROUTES) {
-      expect(urls).toContain(`https://stoneoneti.com${path || "/"}`);
+      expect(urls).toContain(publicUrl("pt-BR", path));
     }
   });
 
@@ -30,7 +30,7 @@ describe("sitemap (E7)", () => {
     const ptOnly = SITE_ROUTES.filter((route) => route.ptOnly);
 
     for (const { path } of ptOnly) {
-      const entry = entries.find((e) => e.url === `https://stoneoneti.com${path}`);
+      const entry = entries.find((e) => e.url === publicUrl("pt-BR", path));
       expect(entry?.alternates).toBeUndefined();
     }
   });
@@ -38,8 +38,8 @@ describe("sitemap (E7)", () => {
   it("should list nothing that is not in the table", () => {
     const known = SITE_ROUTES.flatMap(({ path, ptOnly }) =>
       ptOnly
-        ? [`https://stoneoneti.com${path || "/"}`]
-        : [`https://stoneoneti.com${path || "/"}`, `https://stoneoneti.com/en${path}`],
+        ? [publicUrl("pt-BR", path)]
+        : [publicUrl("pt-BR", path), publicUrl("en", path)],
     );
 
     expect(new Set(urls)).toEqual(new Set(known));
