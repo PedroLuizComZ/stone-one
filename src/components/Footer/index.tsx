@@ -1,14 +1,18 @@
 "use client";
 import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { isLinkableIn } from "@/lib/seo";
 import Image from "next/image";
 
 const Footer = () => {
   const t = useTranslations("Footer");
+  const locale = useLocale();
+  // SOS-015 R4.2: the pt-only pages never show up in the English footer.
+  const showPtOnly = isLinkableIn(locale, "/sistemas-sob-medida");
 
   return (
     <>
-      <footer className="relative z-10 bg-white pt-16 dark:bg-gray-dark md:pt-20 lg:pt-24">
+      <footer className="dark:bg-gray-dark relative z-10 bg-white pt-16 md:pt-20 lg:pt-24">
         <div className="container">
           <div className="-mx-4 flex flex-wrap">
             <div className="w-full px-4 md:w-1/2 lg:w-4/12 xl:w-5/12">
@@ -28,11 +32,11 @@ const Footer = () => {
                     width={60}
                     height={60}
                   />
-                  <span className="text-2xl font-bold text-[#FFD700] dark:text-[#FFD700] whitespace-nowrap">
+                  <span className="text-2xl font-bold whitespace-nowrap text-[#FFD700] dark:text-[#FFD700]">
                     Stone One
                   </span>
                 </Link>
-                <p className="mb-9 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+                <p className="text-body-color dark:text-body-color-dark mb-9 text-base leading-relaxed">
                   {t("tagline")}
                 </p>
               </div>
@@ -47,7 +51,7 @@ const Footer = () => {
                   <li>
                     <Link
                       href="/"
-                      className="mb-4 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      className="text-body-color hover:text-primary dark:text-body-color-dark dark:hover:text-primary mb-4 inline-block text-base duration-300"
                     >
                       {t("home")}
                     </Link>
@@ -55,7 +59,7 @@ const Footer = () => {
                   <li>
                     <Link
                       href="/#features"
-                      className="mb-4 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      className="text-body-color hover:text-primary dark:text-body-color-dark dark:hover:text-primary mb-4 inline-block text-base duration-300"
                     >
                       {t("services")}
                     </Link>
@@ -63,7 +67,7 @@ const Footer = () => {
                   <li>
                     <Link
                       href="/about"
-                      className="mb-4 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      className="text-body-color hover:text-primary dark:text-body-color-dark dark:hover:text-primary mb-4 inline-block text-base duration-300"
                     >
                       {t("about")}
                     </Link>
@@ -81,7 +85,7 @@ const Footer = () => {
                   <li>
                     <Link
                       href="/#features"
-                      className="mb-4 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      className="text-body-color hover:text-primary dark:text-body-color-dark dark:hover:text-primary mb-4 inline-block text-base duration-300"
                     >
                       {t("serviceSites")}
                     </Link>
@@ -89,15 +93,35 @@ const Footer = () => {
                   <li>
                     <Link
                       href="/#features"
-                      className="mb-4 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      className="text-body-color hover:text-primary dark:text-body-color-dark dark:hover:text-primary mb-4 inline-block text-base duration-300"
                     >
                       {t("serviceSystems")}
                     </Link>
                   </li>
+                  {showPtOnly ? (
+                    <>
+                      <li>
+                        <Link
+                          href="/sistemas-sob-medida"
+                          className="text-body-color hover:text-primary dark:text-body-color-dark dark:hover:text-primary mb-4 inline-block text-base duration-300"
+                        >
+                          {t("serviceSistemasSobMedida")}
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/integracao-de-sistemas"
+                          className="text-body-color hover:text-primary dark:text-body-color-dark dark:hover:text-primary mb-4 inline-block text-base duration-300"
+                        >
+                          {t("serviceIntegracao")}
+                        </Link>
+                      </li>
+                    </>
+                  ) : null}
                   <li>
                     <Link
                       href="/#features"
-                      className="mb-4 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      className="text-body-color hover:text-primary dark:text-body-color-dark dark:hover:text-primary mb-4 inline-block text-base duration-300"
                     >
                       {t("serviceMobile")}
                     </Link>
@@ -105,7 +129,7 @@ const Footer = () => {
                   <li>
                     <Link
                       href="/#features"
-                      className="mb-4 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      className="text-body-color hover:text-primary dark:text-body-color-dark dark:hover:text-primary mb-4 inline-block text-base duration-300"
                     >
                       {t("serviceAI")}
                     </Link>
@@ -123,7 +147,7 @@ const Footer = () => {
                   <li>
                     <Link
                       href="/contact"
-                      className="mb-4 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      className="text-body-color hover:text-primary dark:text-body-color-dark dark:hover:text-primary mb-4 inline-block text-base duration-300"
                     >
                       {t("contactUs")}
                     </Link>
@@ -131,15 +155,15 @@ const Footer = () => {
                   <li>
                     <Link
                       href="/about"
-                      className="mb-4 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
-                      >
+                      className="text-body-color hover:text-primary dark:text-body-color-dark dark:hover:text-primary mb-4 inline-block text-base duration-300"
+                    >
                       {t("aboutUs")}
                     </Link>
                   </li>
                   <li>
                     <Link
                       href="/contact"
-                      className="mb-4 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      className="text-body-color hover:text-primary dark:text-body-color-dark dark:hover:text-primary mb-4 inline-block text-base duration-300"
                     >
                       {t("requestQuote")}
                     </Link>
@@ -151,12 +175,12 @@ const Footer = () => {
 
           <div className="h-px w-full bg-linear-to-r from-transparent via-[#D2D8E183] to-transparent dark:via-[#959CB183]"></div>
           <div className="py-8">
-            <p className="text-center text-base text-body-color dark:text-white">
+            <p className="text-body-color text-center text-base dark:text-white">
               © {new Date().getFullYear()} Stone One. {t("rights")}
             </p>
           </div>
         </div>
-        <div className="absolute right-0 top-14 z-[-1]">
+        <div className="absolute top-14 right-0 z-[-1]">
           <svg
             width="55"
             height="99"

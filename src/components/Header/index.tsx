@@ -1,6 +1,7 @@
 "use client";
 import { Link, usePathname } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { isLinkableIn } from "@/lib/seo";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -8,12 +9,17 @@ import ThemeToggler from "./ThemeToggler";
 
 const Header = () => {
   const t = useTranslations("Header");
+  const locale = useLocale();
 
+  // SOS-015 R2.5 / D10: a pt-only entry never appears in English. One list filtered beats two
+  // lists per locale, which drift the first time someone adds a page to only one of them.
   const menuItems = [
     { title: t("home"), path: "/" },
     { title: t("services"), path: "/#features" },
+    { title: t("sistemas"), path: "/sistemas-sob-medida" },
+    { title: t("integracao"), path: "/integracao-de-sistemas" },
     { title: t("contact"), path: "/contact" },
-  ];
+  ].filter((item) => isLinkableIn(locale, item.path));
 
   // Navbar toggle
   const [navbarOpen, setNavbarOpen] = useState(false);
@@ -50,7 +56,7 @@ const Header = () => {
             <div className="w-60 max-w-full px-4 xl:mr-12">
               <Link
                 href="/"
-                className={`header-logo flex items-center gap-3 w-full ${
+                className={`header-logo flex w-full items-center gap-3 ${
                   sticky ? "py-5 lg:py-2" : "py-8"
                 } `}
               >
@@ -68,7 +74,7 @@ const Header = () => {
                   height={60}
                   className="hidden dark:block"
                 />
-                <span className="text-2xl font-bold text-[#FFD700] dark:text-[#FFD700] whitespace-nowrap">
+                <span className="text-2xl font-bold whitespace-nowrap text-[#FFD700] dark:text-[#FFD700]">
                   Stone One
                 </span>
               </Link>

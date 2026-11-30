@@ -4,23 +4,25 @@
     "description": "We turn your ideas into digital reality. Websites, systems, mobile apps and AI-powered solutions to boost your business.",
     "about": {
       "title": "About Us",
-      "description": "Meet Stone One, specialists in high-quality software development."
+      "description": "Meet Stone One: a software house in Jundiaí building systems, websites and apps for companies already up and running."
     },
     "contact": {
       "title": "Contact",
-      "description": "Get in touch with Stone One to request a quote or ask any questions."
+      "description": "Talk to Stone One about your project. We reply with scope, timeline and price."
     }
   },
   "Header": {
     "home": "Home",
     "services": "Services",
     "contact": "Contact",
-    "requestQuote": "Request a Quote"
+    "requestQuote": "Let's talk",
+    "sistemas": "Custom systems",
+    "integracao": "Integration"
   },
   "Hero": {
     "title": "High-Quality Software Development",
     "subtitle": "Websites, systems, mobile apps and AI-powered solutions tailored to your business. From first contact to delivery, a technical partner that turns your idea into a product.",
-    "ctaPrimary": "Request a Quote",
+    "ctaPrimary": "Let's talk",
     "ctaSecondary": "Our Services"
   },
   "Features": {
@@ -77,7 +79,7 @@
   },
   "AboutOne": {
     "title": "High-Quality Software Development Solutions",
-    "paragraph": "We specialize in turning ideas into innovative digital solutions. With years of experience, we deliver websites, systems, apps and custom services to boost your business.",
+    "paragraph": "Stone One builds software for companies that already have an operation running and need it organised: websites, internal systems, apps and AI-powered automation. Every project starts from a concrete problem in your day, not from an off-the-shelf package.",
     "list1": "High-quality code",
     "list2": "Modern technologies",
     "list3": "Ongoing support",
@@ -125,7 +127,7 @@
     "title": "Plans & Investment",
     "paragraph": "We offer custom solutions for every need. Get in touch for a quote tailored to your project.",
     "onRequest": "On Request",
-    "requestQuote": "Request a Quote",
+    "requestQuote": "Let's talk",
     "site": {
       "name": "Business Website",
       "subtitle": "Perfect for companies that need a professional online presence.",
@@ -178,7 +180,7 @@
   "CtaSection": {
     "title": "Ready to bring your idea to life?",
     "paragraph": "Tell us about your project and get a no-obligation proposal.",
-    "ctaQuote": "Request a Quote",
+    "ctaQuote": "Let's talk",
     "ctaWhatsApp": "Chat on WhatsApp"
   },
   "Contact": {
@@ -211,7 +213,7 @@
     "addressTitle": "Address"
   },
   "Footer": {
-    "tagline": "We turn ideas into innovative digital solutions. Websites, systems, mobile apps and AI-powered solutions to boost your business.",
+    "tagline": "Software built for the operation you already have: websites, systems, apps and AI-powered automation.",
     "usefulLinksTitle": "Useful Links",
     "home": "Home",
     "services": "Services",
@@ -224,7 +226,7 @@
     "supportTitle": "Support",
     "contactUs": "Get in Touch",
     "aboutUs": "About Us",
-    "requestQuote": "Request a Quote",
+    "requestQuote": "Let's talk",
     "rights": "All rights reserved."
   },
   "Breadcrumb": {
@@ -232,11 +234,11 @@
   },
   "AboutPage": {
     "title": "About Us",
-    "description": "We specialize in turning ideas into innovative digital solutions. With years of experience, we deliver websites, systems, apps and custom services."
+    "description": "Stone One builds software for companies that already have an operation running and need it organised: websites, internal systems, apps and custom services."
   },
   "ContactPage": {
     "title": "Contact",
-    "description": "We are ready to turn your idea into reality. Get in touch and request a custom quote."
+    "description": "Tell us what you need solved. We reply with scope, timeline and price — no runaround."
   },
   "NotFound": {
     "title": "Page not found",
@@ -245,6 +247,6 @@
   },
   "WhatsApp": {
     "ariaLabel": "Chat with us on WhatsApp",
-    "message": "Hi! I found Stone One's website and I would like a quote."
+    "message": "Hi! I came from Stone One's website and I'd like to talk about a project."
   }
 }

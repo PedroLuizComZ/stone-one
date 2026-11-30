@@ -1,8 +1,13 @@
 import { SITE_URL } from "@/lib/seo";
 
+// SOS-015 R3.2: the @id exists so a Service on a landing page can reference this organisation
+// instead of repeating it. Nothing else about this object changes.
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
 const organization = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": ORGANIZATION_ID,
   name: "Stone One",
   url: SITE_URL,
   logo: `${SITE_URL}/images/logo/stoneone-logo.svg`,

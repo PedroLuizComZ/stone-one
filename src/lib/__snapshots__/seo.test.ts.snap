@@ -1,0 +1,67 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`pageAlternates — pages that already exist (E1) > should keep emitting today's alternates for "/" in en 1`] = `
+{
+  "canonical": "https://stoneoneti.com/en",
+  "languages": {
+    "en": "https://stoneoneti.com/en",
+    "pt-BR": "https://stoneoneti.com/",
+    "x-default": "https://stoneoneti.com/",
+  },
+}
+`;
+
+exports[`pageAlternates — pages that already exist (E1) > should keep emitting today's alternates for "/" in pt-BR 1`] = `
+{
+  "canonical": "https://stoneoneti.com/",
+  "languages": {
+    "en": "https://stoneoneti.com/en",
+    "pt-BR": "https://stoneoneti.com/",
+    "x-default": "https://stoneoneti.com/",
+  },
+}
+`;
+
+exports[`pageAlternates — pages that already exist (E1) > should keep emitting today's alternates for "/about" in en 1`] = `
+{
+  "canonical": "https://stoneoneti.com/en/about",
+  "languages": {
+    "en": "https://stoneoneti.com/en/about",
+    "pt-BR": "https://stoneoneti.com/about",
+    "x-default": "https://stoneoneti.com/about",
+  },
+}
+`;
+
+exports[`pageAlternates — pages that already exist (E1) > should keep emitting today's alternates for "/about" in pt-BR 1`] = `
+{
+  "canonical": "https://stoneoneti.com/about",
+  "languages": {
+    "en": "https://stoneoneti.com/en/about",
+    "pt-BR": "https://stoneoneti.com/about",
+    "x-default": "https://stoneoneti.com/about",
+  },
+}
+`;
+
+exports[`pageAlternates — pages that already exist (E1) > should keep emitting today's alternates for "/contact" in en 1`] = `
+{
+  "canonical": "https://stoneoneti.com/en/contact",
+  "languages": {
+    "en": "https://stoneoneti.com/en/contact",
+    "pt-BR": "https://stoneoneti.com/contact",
+    "x-default": "https://stoneoneti.com/contact",
+  },
+}
+`;
+
+exports[`pageAlternates — pages that already exist (E1) > should keep emitting today's alternates for "/contact" in pt-BR 1`] = `
+{
+  "canonical": "https://stoneoneti.com/contact",
+  "languages": {
+    "en": "https://stoneoneti.com/en/contact",
+    "pt-BR": "https://stoneoneti.com/contact",
+    "x-default": "https://stoneoneti.com/contact",
+  },
+}
+`;

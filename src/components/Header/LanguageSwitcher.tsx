@@ -1,6 +1,7 @@
 "use client";
 
 import { Link, usePathname } from "@/i18n/navigation";
+import { isPtOnly } from "@/lib/seo";
 import { useLocale } from "next-intl";
 
 const locales = [
@@ -13,6 +14,12 @@ const locales = [
 const LanguageSwitcher = () => {
   const pathname = usePathname();
   const activeLocale = useLocale();
+
+  // SOS-015 R2.4: on a Portuguese-only page the English URL answers 404, so the toggle would be
+  // a visible link to a dead end. Hiding it beats sending the reader somewhere else silently.
+  if (isPtOnly(pathname)) {
+    return null;
+  }
 
   const targetLocale = activeLocale === "en" ? "pt-BR" : "en";
   const ariaLabel =
