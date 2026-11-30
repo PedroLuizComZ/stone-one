@@ -10,6 +10,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import { Providers } from "../providers";
 import "../../styles/index.css";
 
@@ -82,6 +83,13 @@ export default async function RootLayout({
         </NextIntlClientProvider>
         {process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+        )}
+        {/* Vercel Web Analytics: cookieless visitor and page counts, served from this domain so ad
+            blockers drop it less than GA. GA keeps the contact events and sources (SOS-017).
+            Script tag rather than @vercel/analytics: the package's optional SvelteKit peer conflicts
+            with vitest's vite under npm. The path only exists on Vercel, so production only. */}
+        {process.env.VERCEL_ENV === "production" && (
+          <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
         )}
       </body>
     </html>
