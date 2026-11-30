@@ -199,6 +199,14 @@
     "projectTypeMobile": "Aplicativo mobile",
     "projectTypeAI": "Projeto com Inteligência Artificial",
     "projectTypeOther": "Não sei ainda / Outro",
+    "heardFromLabel": "Como conheceu a Stone One? (opcional)",
+    "heardFromPlaceholder": "Selecione uma opção",
+    "heardFromGoogle": "Google",
+    "heardFromAI": "ChatGPT / outra IA",
+    "heardFromInstagram": "Instagram",
+    "heardFromLinkedIn": "LinkedIn",
+    "heardFromReferral": "Indicação",
+    "heardFromOther": "Outro",
     "messageLabel": "Sua Mensagem",
     "messagePlaceholder": "Conte um pouco sobre o seu projeto",
     "submit": "Enviar Mensagem",
@@ -249,7 +257,12 @@
   },
   "WhatsApp": {
     "ariaLabel": "Fale conosco no WhatsApp",
-    "message": "Olá! Vim pelo site da Stone One e queria conversar sobre um projeto."
+    "message": "Olá! Vim pelo site da Stone One e queria conversar sobre um projeto.",
+    "messageHome": "Olá! Vim pelo site da Stone One e queria conversar sobre um projeto.",
+    "messageAbout": "Olá! Li sobre a Stone One no site e queria conversar sobre um projeto.",
+    "messageContact": "Olá! Estou na página de contato da Stone One e queria conversar sobre um projeto.",
+    "messageSistemas": "Olá! Vi a página de sistemas sob medida no site da Stone One e queria conversar.",
+    "messageIntegracao": "Olá! Vi a página de integração de sistemas no site da Stone One e queria conversar."
   },
   "SistemasSobMedida": {
     "metaTitle": "Sistemas sob medida para empresas",

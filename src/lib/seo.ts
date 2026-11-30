@@ -1,6 +1,14 @@
 export const SITE_URL = "https://stoneoneti.com";
 
 /**
+ * SOS-017 R3.3 — the sentence an assistant repeats when asked "who does X in Jundiaí": city and
+ * the two main services first, in the words the About page already uses. The organisation JSON-LD
+ * and /llms.txt both read it, so they cannot drift apart.
+ */
+export const ORGANIZATION_DESCRIPTION =
+  "Software house de Jundiaí (SP) que constrói sistemas sob medida, integração entre sistemas, sites, aplicativos e soluções com Inteligência Artificial.";
+
+/**
  * SOS-015 D1 — the one place that decides which pages exist and which of them are Portuguese
  * only. The sitemap, the alternates and the language switcher all read it.
  *

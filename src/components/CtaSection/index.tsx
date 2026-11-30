@@ -1,15 +1,14 @@
 "use client";
 
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
+import { trackContact } from "@/lib/analytics";
+import { whatsappHref as buildWhatsappHref, whatsappMessageKey } from "@/lib/whatsapp";
 import { useTranslations } from "next-intl";
-import { WHATSAPP_NUMBER } from "../WhatsAppCTA";
 
 const CtaSection = () => {
   const t = useTranslations("CtaSection");
   const tWhats = useTranslations("WhatsApp");
-  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    tWhats("message"),
-  )}`;
+  const whatsappHref = buildWhatsappHref(tWhats(whatsappMessageKey(usePathname())));
 
   return (
     <section className="relative z-10 overflow-hidden py-16 md:py-20">
@@ -56,6 +55,7 @@ const CtaSection = () => {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackContact("whatsapp_click", "cta_section")}
                 className="inline-flex items-center gap-2 rounded-xs bg-green-500 px-8 py-4 text-base font-semibold text-white duration-300 ease-in-out hover:bg-green-600"
               >
                 <svg

@@ -199,6 +199,14 @@
     "projectTypeMobile": "Mobile app",
     "projectTypeAI": "AI project",
     "projectTypeOther": "Not sure yet / Other",
+    "heardFromLabel": "How did you hear about Stone One? (optional)",
+    "heardFromPlaceholder": "Select an option",
+    "heardFromGoogle": "Google",
+    "heardFromAI": "ChatGPT / another AI",
+    "heardFromInstagram": "Instagram",
+    "heardFromLinkedIn": "LinkedIn",
+    "heardFromReferral": "Referral",
+    "heardFromOther": "Other",
     "messageLabel": "Your Message",
     "messagePlaceholder": "Tell us a bit about your project",
     "submit": "Send Message",
@@ -247,6 +255,9 @@
   },
   "WhatsApp": {
     "ariaLabel": "Chat with us on WhatsApp",
-    "message": "Hi! I came from Stone One's website and I'd like to talk about a project."
+    "message": "Hi! I came from Stone One's website and I'd like to talk about a project.",
+    "messageHome": "Hi! I found Stone One's website and would like to talk about a project.",
+    "messageAbout": "Hi! I read about Stone One on the website and would like to talk about a project.",
+    "messageContact": "Hi! I'm on Stone One's contact page and would like to talk about a project."
   }
 }

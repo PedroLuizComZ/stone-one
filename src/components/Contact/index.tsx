@@ -1,6 +1,6 @@
 "use client";
 
-import { sendGAEvent } from "@next/third-parties/google";
+import { trackContact } from "@/lib/analytics";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -15,6 +15,16 @@ const projectTypeKeys = [
   "projectTypeOther",
 ] as const;
 
+// SOS-017 R5 — optional on purpose (R5.2): a lost lead is worth more than a labelled one.
+const heardFromKeys = [
+  "heardFromGoogle",
+  "heardFromAI",
+  "heardFromInstagram",
+  "heardFromLinkedIn",
+  "heardFromReferral",
+  "heardFromOther",
+] as const;
+
 const Contact = () => {
   const t = useTranslations("Contact");
 
@@ -22,6 +32,7 @@ const Contact = () => {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [projectType, setProjectType] = useState("");
+  const [heardFrom, setHeardFrom] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState("");
@@ -54,21 +65,22 @@ const Contact = () => {
           email,
           phone,
           projectType: projectType ? t(projectType as any) : "",
+          heardFrom: heardFrom ? t(heardFrom as any) : "",
           message,
         }),
       });
       const data = await res.json();
       if (res.ok) {
-        if (process.env.NEXT_PUBLIC_GA_ID) {
-          sendGAEvent("event", "contact_form_submit", {
-            project_type: projectType || "not_selected",
-          });
-        }
+        trackContact("contact_form_submit", "contact_form", {
+          project_type: projectType || "not_selected",
+          heard_from: heardFrom || "not_selected",
+        });
         setSuccess(t("success"));
         setName("");
         setEmail("");
         setPhone("");
         setProjectType("");
+        setHeardFrom("");
         setMessage("");
       } else {
         setError(data.error || t("errorGeneric"));
@@ -188,6 +200,29 @@ const Contact = () => {
                   <div className="w-full px-4">
                     <div className="mb-8">
                       <label
+                        htmlFor="heardFrom"
+                        className="text-dark mb-3 block text-sm font-medium dark:text-white"
+                      >
+                        {t("heardFromLabel")}
+                      </label>
+                      <select
+                        id="heardFrom"
+                        value={heardFrom}
+                        onChange={(e) => setHeardFrom(e.target.value)}
+                        className={inputClasses}
+                      >
+                        <option value="">{t("heardFromPlaceholder")}</option>
+                        {heardFromKeys.map((key) => (
+                          <option key={key} value={key}>
+                            {t(key)}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                  <div className="w-full px-4">
+                    <div className="mb-8">
+                      <label
                         htmlFor="message"
                         className="text-dark mb-3 block text-sm font-medium dark:text-white"
                       >
@@ -246,6 +281,7 @@ const Contact = () => {
 
                     <a
                       href="tel:+5511973187541"
+                      onClick={() => trackContact("phone_click", "contact_info")}
                       className="text-body-color dark:text-body-color-dark hover:text-primary text-base transition-colors"
                     >
                       +55 (11) 97318-7541

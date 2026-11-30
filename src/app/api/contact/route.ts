@@ -9,7 +9,8 @@ function escapeHtml(value: string) {
 }
 
 export async function POST(request: Request) {
-  const { name, email, phone, projectType, message } = await request.json();
+  const { name, email, phone, projectType, heardFrom, message } =
+    await request.json();
 
   if (!name || !email || !message) {
     return new Response(
@@ -39,6 +40,8 @@ export async function POST(request: Request) {
       phone && `<p><strong>Telefone/WhatsApp:</strong> ${escapeHtml(phone)}</p>`,
       projectType &&
         `<p><strong>Tipo de projeto:</strong> ${escapeHtml(projectType)}</p>`,
+      heardFrom &&
+        `<p><strong>Como conheceu:</strong> ${escapeHtml(heardFrom)}</p>`,
     ]
       .filter(Boolean)
       .join("\n");

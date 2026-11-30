@@ -1,8 +1,15 @@
-import { SITE_URL } from "@/lib/seo";
+import { ORGANIZATION_DESCRIPTION, SITE_URL } from "@/lib/seo";
 
 // SOS-015 R3.2: the @id exists so a Service on a landing page can reference this organisation
-// instead of repeating it. Nothing else about this object changes.
+// instead of repeating it.
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
+/**
+ * SOS-017 R3.1 — the profiles that are this company, so a machine can tie the site, the Instagram
+ * and the LinkedIn into one entity. Only URLs the owner confirmed (R0.2): a guessed one tells the
+ * machine the wrong thing. Empty means the property is left out (R3.2).
+ */
+export const SAME_AS: string[] = [];
 
 const organization = {
   "@context": "https://schema.org",
@@ -20,8 +27,8 @@ const organization = {
     addressCountry: "BR",
   },
   areaServed: ["BR", "US"],
-  description:
-    "Desenvolvimento de sites, sistemas, aplicativos e soluções com Inteligência Artificial.",
+  description: ORGANIZATION_DESCRIPTION,
+  ...(SAME_AS.length > 0 && { sameAs: SAME_AS }),
 };
 
 const JsonLd = () => (

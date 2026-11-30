@@ -1,19 +1,15 @@
 "use client";
 
-import { sendGAEvent } from "@next/third-parties/google";
+import { usePathname } from "@/i18n/navigation";
+import { trackContact } from "@/lib/analytics";
+import { whatsappHref, whatsappMessageKey } from "@/lib/whatsapp";
 import { useTranslations } from "next-intl";
-
-export const WHATSAPP_NUMBER = "5511973187541";
 
 export default function WhatsAppCTA() {
   const t = useTranslations("WhatsApp");
-  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("message"))}`;
+  const href = whatsappHref(t(whatsappMessageKey(usePathname())));
 
-  const handleClick = () => {
-    if (process.env.NEXT_PUBLIC_GA_ID) {
-      sendGAEvent("event", "whatsapp_click", { source: "floating_button" });
-    }
-  };
+  const handleClick = () => trackContact("whatsapp_click", "floating_button");
 
   return (
     <a
