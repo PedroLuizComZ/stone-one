@@ -1,6 +1,6 @@
 # SOS-015 T11 — Search Console
 
-Status: **aguardando o dono** — é a única tarefa do SOS-015 que não pode ser feita pelo código.
+Status: **FEITO 2026-11-30** (verificado, sitemap enviado) — antes: aguardando o dono — é a única tarefa do SOS-015 que não pode ser feita pelo código.
 
 Sem isto nada do resto é mensurável: as páginas podem estar perfeitas e ninguém sabe se o Google
 as encontrou. R6 existe por isso.

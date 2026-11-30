@@ -117,7 +117,9 @@ so where they sit; neither blocks the rest.
       customers actually ask. A page invented from the card is worse than no page (R0.2), so this
       task waits rather than guesses. It is the largest piece of the delivery.
 
-- [ ] **T11 — Search Console** (D8; R6) — **needs the owner** · passo a passo em
+- [x] **T11 — Search Console** (D8; R6) — **DONE 2026-11-30** by the owner: domain property verified by DNS
+      TXT on Vercel, `sitemap.xml` submitted, indexing requested for both service pages and `/contato`.
+      Keep the TXT record — removing it un-verifies the property. Originally: **needs the owner** · passo a passo em
       `./search-console.md`, com o dado que faltava em D8: o DNS de stoneoneti.com é da **Vercel**
       (`ns1/ns2.vercel-dns.com`), então o TXT entra no painel da Vercel e não no registrador.
       Verify by DNS: no code, covers apex and `www`, survives a hosting change. First find **where
