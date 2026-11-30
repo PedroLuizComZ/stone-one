@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>STONE NOTES — 04 · slide 02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --primary: #07111F;
+    --secondary: #0F172A;
+    --surface: #111827;
+    --accent: #2563EB;
+    --text-primary: #FFFFFF;
+    --text-secondary: #CBD5E1;
+    --divider: #334155;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+
+  body {
+    background: var(--primary);
+    font-family: "Inter", sans-serif;
+    color: var(--text-primary);
+    position: relative;
+  }
+
+  /* fundo: grid sutil */
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(51, 65, 85, 0.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(51, 65, 85, 0.10) 1px, transparent 1px);
+    background-size: 120px 120px;
+    background-position: 60px 60px;
+  }
+
+  /* marca d'água: símbolo oficial via mask */
+  .watermark {
+    position: absolute;
+    top: 330px;
+    right: -230px;
+    width: 760px;
+    height: 760px;
+    background-color: rgba(203, 213, 225, 0.08);
+    -webkit-mask-image: url("../logo/stoneone-symbol.svg");
+    mask-image: url("../logo/stoneone-symbol.svg");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    padding: 64px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .header .number {
+    width: 68px;
+    height: 68px;
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Manrope", sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .header .series {
+    font-family: "Manrope", sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    letter-spacing: 0.42em;
+    white-space: nowrap;
+  }
+  .header .series .blue { color: var(--accent); }
+  .header .line {
+    flex: 1;
+    height: 1px;
+    background: var(--divider);
+    margin-left: 16px;
+    max-width: 400px;
+  }
+
+  /* ÍNDICE DO PRINCÍPIO */
+  .kicker {
+    margin-top: 152px;
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+    font-size: 128px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+
+  /* TÍTULO DO SLIDE */
+  .hero {
+    margin-top: 40px;
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+    font-size: 84px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    max-width: 880px;
+  }
+  .hero .blue { color: var(--accent); }
+
+  .dash {
+    width: 52px;
+    height: 5px;
+    background: var(--accent);
+    border-radius: 3px;
+    margin-top: 56px;
+  }
+
+  /* BODY */
+  .body {
+    margin-top: 48px;
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    max-width: 680px;
+  }
+  .body .blue { color: var(--accent); }
+
+  /* FOOTER */
+  .footer {
+    margin-top: auto;
+    padding-top: 56px;
+    border-top: 1px solid rgba(51, 65, 85, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .brand .symbol {
+    width: 72px;
+    height: 72px;
+    background-color: var(--text-primary);
+    -webkit-mask-image: url("../logo/stoneone-symbol.svg");
+    mask-image: url("../logo/stoneone-symbol.svg");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+  .brand .name {
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+    font-size: 34px;
+    letter-spacing: 0.18em;
+  }
+
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .progress .count {
+    font-family: "Manrope", sans-serif;
+    font-weight: 600;
+    font-size: 25px;
+    color: var(--text-secondary);
+    letter-spacing: 0.08em;
+  }
+  .progress .count .blue { color: var(--accent); }
+  .progress .arrow {
+    width: 68px;
+    height: 68px;
+    border: 1.5px solid var(--divider);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .progress .arrow svg {
+    width: 30px;
+    height: 30px;
+    stroke: var(--accent);
+    stroke-width: 1.75;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="watermark"></div>
+
+  <div class="canvas">
+    <div class="header">
+      <div class="number">04</div>
+      <div class="series">STONE&nbsp;<span class="blue">NOTES</span></div>
+      <div class="line"></div>
+    </div>
+
+    <div class="kicker">02</div>
+
+    <div class="hero">Tudo depende<br/>de <span class="blue">uma pessoa</span>.</div>
+
+    <div class="dash"></div>
+
+    <div class="body">Quando o processo vive na cabeça de alguém, a operação <span class="blue">para quando essa pessoa falta</span>.</div>
+
+    <div class="footer">
+      <div class="brand">
+        <div class="symbol"></div>
+        <div class="name">STONE ONE</div>
+      </div>
+      <div class="progress">
+        <div class="count"><span class="blue">02</span> / 05</div>
+        <div class="arrow">
+          <!-- lucide: arrow-right -->
+          <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

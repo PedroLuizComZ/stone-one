@@ -1,0 +1,50 @@
+{
+  "number": "04",
+  "slug": "04-quando-criar-um-software-proprio",
+  "format": "carousel",
+  "slides": [
+    {
+      "variant": "cover",
+      "title": "Quando criar<br/>um software<br/><span class=\"blue\">próprio</span>?",
+      "body": "5 sinais de que a sua empresa <span class=\"blue\">chegou nesse ponto</span>.",
+      "cta": "Arraste para ver →"
+    },
+    {
+      "variant": "item",
+      "index": "01",
+      "title": "A planilha<br/>virou <span class=\"blue\">gargalo</span>.",
+      "body": "O que resolvia no começo agora trava a operação: versões conflitantes, retrabalho e <span class=\"blue\">erros manuais</span>."
+    },
+    {
+      "variant": "item",
+      "index": "02",
+      "title": "Tudo depende<br/>de <span class=\"blue\">uma pessoa</span>.",
+      "body": "Quando o processo vive na cabeça de alguém, a operação <span class=\"blue\">para quando essa pessoa falta</span>."
+    },
+    {
+      "variant": "item",
+      "index": "03",
+      "title": "Sistemas que<br/><span class=\"blue\">não conversam</span>.",
+      "body": "Dados digitados duas vezes, informação espalhada e <span class=\"blue\">ninguém com a visão do todo</span>."
+    },
+    {
+      "variant": "item",
+      "index": "04",
+      "title": "O software pronto<br/><span class=\"blue\">não se adapta</span>.",
+      "body": "Se a sua operação precisa se contorcer para caber na ferramenta, a ferramenta está <span class=\"blue\">no lugar errado</span>."
+    },
+    {
+      "variant": "item",
+      "index": "05",
+      "title": "Crescer virou<br/>sinônimo de<br/><span class=\"blue\">contratar</span>.",
+      "body": "Sem tecnologia, escalar é contratar mais gente para tarefa repetitiva — e o custo <span class=\"blue\">cresce junto com a receita</span>."
+    },
+    {
+      "variant": "end",
+      "title": "Reconheceu<br/>a sua<br/><span class=\"blue\">empresa</span>?",
+      "body": "Então talvez seja a hora de um software próprio. Vamos conversar sobre <span class=\"blue\">o seu caso</span>.",
+      "cta": "Vamos conversar."
+    }
+  ],
+  "caption": "Quando criar um software próprio? 🪨\n\nNão existe resposta única — mas existem sinais claros de que a empresa chegou nesse ponto:\n\n01 — A planilha virou gargalo\n02 — Tudo depende de uma pessoa\n03 — Sistemas que não conversam entre si\n04 — O software pronto não se adapta ao seu processo\n05 — Crescer virou sinônimo de contratar\n\nArrasta para ver cada sinal — e se você reconheceu a sua operação em algum deles, vale a conversa.\n\nVamos construir juntos. → stoneoneti.com (link na bio)"
+}

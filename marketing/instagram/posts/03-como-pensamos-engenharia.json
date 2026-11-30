@@ -1,0 +1,44 @@
+{
+  "number": "03",
+  "slug": "03-como-pensamos-engenharia",
+  "format": "carousel",
+  "slides": [
+    {
+      "variant": "cover",
+      "title": "Como<br/>pensamos<br/><span class=\"blue\">engenharia</span>.",
+      "body": "Os 4 princípios que guiam cada projeto da Stone One — <span class=\"blue\">do primeiro contato ao deploy</span>.",
+      "cta": "Arraste para ver →"
+    },
+    {
+      "variant": "item",
+      "index": "01",
+      "title": "Entender antes<br/>de construir.",
+      "body": "Nenhuma linha de código antes de entender o negócio, o objetivo e o <span class=\"blue\">problema real</span> a ser resolvido."
+    },
+    {
+      "variant": "item",
+      "index": "02",
+      "title": "Escopo claro.<br/><span class=\"blue\">Sem surpresas.</span>",
+      "body": "Proposta com escopo, prazo e investimento definidos antes de começar — e respeitados até a entrega."
+    },
+    {
+      "variant": "item",
+      "index": "03",
+      "title": "Entregar cedo.<br/>Validar sempre.",
+      "body": "Desenvolvimento iterativo, com <span class=\"blue\">entregas frequentes</span> para você acompanhar e validar o resultado desde o início."
+    },
+    {
+      "variant": "item",
+      "index": "04",
+      "title": "Código limpo,<br/>testado e<br/><span class=\"blue\">escalável</span>.",
+      "body": "Qualidade não é etapa final: é prática diária, do <span class=\"blue\">primeiro commit ao deploy</span>."
+    },
+    {
+      "variant": "end",
+      "title": "Software que<br/>resolve<br/><span class=\"blue\">problemas reais</span>.",
+      "body": "É assim que pensamos engenharia. E é assim que construímos <span class=\"blue\">cada projeto</span>.",
+      "cta": "Vamos conversar."
+    }
+  ],
+  "caption": "Como pensamos engenharia na Stone One. 🪨\n\nProjeto bom não começa no editor de código. Começa entendendo o negócio, o objetivo e o problema real a ser resolvido.\n\nSão 4 princípios que a gente segue em todo projeto:\n\n01 — Entender antes de construir\n02 — Escopo claro, sem surpresas\n03 — Entregar cedo, validar sempre\n04 — Código limpo, testado e escalável\n\nArrasta para ver cada um — e salva o post para consultar quando for tirar seu projeto do papel.\n\nVamos construir juntos. → stoneoneti.com (link na bio)"
+}
