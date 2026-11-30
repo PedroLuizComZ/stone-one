@@ -1,6 +1,6 @@
 # SOS-017 R2 — Configuração do Google Analytics
 
-Status: **aguardando o dono** — é configuração no painel do GA, não tem código.
+Status: **FEITO 2026-11-30** (eventos-chave criados; canal "IA" na posição 1 do grupo "Canais com IA") — antes: aguardando o dono — é configuração no painel do GA, não tem código.
 
 O código (R1) já manda os eventos. Sem estes dois passos o GA recebe tudo, mas não separa o que é
 contato do que é visita, nem o que veio de IA do que veio de "Referência".

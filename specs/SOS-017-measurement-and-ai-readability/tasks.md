@@ -38,7 +38,8 @@ lives in this file and in the code comments; no separate `design.md`.
 ## Owner
 
 - R0 — Instagram and LinkedIn URLs (and Google Business Profile once it exists) → unblocks T4.
-- R2 — `ga-setup.md`, after T11.
+- ~~R2 — `ga-setup.md`~~ — **DONE 2026-11-30** by the owner: the three key events, and the "Canais com IA"
+  group with the "IA" channel at position 1.
 - Off-site list in `requirements.md` (Bing Webmaster + Places, Google Business Profile, LinkedIn,
   directories, monthly assistant check).
 - ~~2027-01-04 — decide price ranges~~ — decided 2026-11-30: no numbers; FAQ answers explain how pricing works.
