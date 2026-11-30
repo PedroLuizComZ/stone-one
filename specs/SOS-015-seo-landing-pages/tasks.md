@@ -117,7 +117,9 @@ so where they sit; neither blocks the rest.
       customers actually ask. A page invented from the card is worse than no page (R0.2), so this
       task waits rather than guesses. It is the largest piece of the delivery.
 
-- [ ] **T11 — Search Console** (D8; R6) — **needs the owner**
+- [ ] **T11 — Search Console** (D8; R6) — **needs the owner** · passo a passo em
+      `./search-console.md`, com o dado que faltava em D8: o DNS de stoneoneti.com é da **Vercel**
+      (`ns1/ns2.vercel-dns.com`), então o TXT entra no painel da Vercel e não no registrador.
       Verify by DNS: no code, covers apex and `www`, survives a hosting change. First find **where
       the DNS for `stoneoneti.com` is hosted** — registrar, Cloudflare, or hosting panel — because
       that is where the TXT goes. The repository gains only a README note recording the method and
