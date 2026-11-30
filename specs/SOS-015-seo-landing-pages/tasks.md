@@ -128,7 +128,11 @@ so where they sit; neither blocks the rest.
 
 - [x] **T12 — Quality pass**: `next build`, `next lint`, `npm test` all clean.
 
-- [ ] **T13 — Live QA**: with the site running, confirm what no test covers —
+- [x] **T13 — Live QA** — **DONE 2026-11-30** on www.stoneoneti.com: sitemap 8 URLs, both pages 200 with
+      Service + FAQPage JSON-LD, canonical on the apex and no `en` hreflang, `/en/…` gives the styled 404,
+      no switcher on the service pages. Rich Results test still to run by hand. The same pass found and
+      fixed a site-wide client crash on navigation (Chrome's `scrollTo()` now returns a Promise).
+      : with the site running, confirm what no test covers —
       `/en/sistemas-sob-medida` returns the **styled** 404 and not a stack trace (design, Risks);
       the language switcher is absent on both new pages and present everywhere else; the English
       menu and footer show neither page; both pages' JSON-LD passes Google's Rich Results test
