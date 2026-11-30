@@ -16,12 +16,19 @@ export interface FaqSectionProps {
   questionKeys: readonly string[];
   /** The home page keeps its section wrapper; a landing page supplies its own. */
   showSectionTitle?: boolean;
+  /**
+   * SOS-016 — inside a page that already has a section, a container and a measure of its own,
+   * the FAQ must not bring a second set: nested padding opened a 150px hole under the heading
+   * and the nested container shifted the cards off the column the heading sits on.
+   */
+  embedded?: boolean;
 }
 
 const FaqSection = ({
   namespace,
   questionKeys,
   showSectionTitle = true,
+  embedded = false,
 }: FaqSectionProps) => {
   const t = useTranslations(namespace);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -40,17 +47,20 @@ const FaqSection = ({
   };
 
   return (
-    <section id="faq" className="py-16 md:py-20 lg:py-28">
+    <section
+      id="faq"
+      className={embedded ? undefined : "py-16 md:py-20 lg:py-28"}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <div className="container">
+      <div className={embedded ? undefined : "container"}>
         {showSectionTitle ? (
           <SectionTitle title={t("title")} paragraph={t("paragraph")} center />
         ) : null}
 
-        <div className="mx-auto max-w-[800px]">
+        <div className={embedded ? undefined : "mx-auto max-w-[800px]"}>
           {questionKeys.map((key, index) => {
             const isOpen = openIndex === index;
             return (

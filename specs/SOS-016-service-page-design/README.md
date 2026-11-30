@@ -1,6 +1,6 @@
 # SOS-016 — Design das páginas de serviço
 
-Status: IMPLEMENTADO 2026-10-13 · **rev 2 após revisão do dono**
+Status: IMPLEMENTADO 2026-10-13 · rev 2 após revisão do dono · **rev 3 2026-10-14, segunda olhada**
 
 Spec escrita depois da implementação, de propósito: o dono pediu uma repensada visual de uma
 página que ele acabara de ler, e a única forma honesta de propor direção visual era construí-la
@@ -148,3 +148,38 @@ um halter (virou elo de corrente).
 
 1.538 e 1.465 palavras renderizadas, 30 testes, `tsc`, lint e build limpos, `/en/<slug>` ainda 404.
 Layout no celular conferido no navegador: calculadora e jornada empilham corretamente.
+
+---
+
+# Rev 3 — segunda olhada do dono (2026-10-14)
+
+O dono mandou o print do diagrama de integração: **"Integração" não cabia dentro do círculo** e o
+rótulo "Conectado" estava torto — colado na caixa de cima e deslocado 22px em relação à grade que
+ele encabeça. Os dois eram geometria: hub de 25px de raio para uma palavra de 56px, e o rótulo
+posicionado por um número que não acompanhou a grade quando ela mudou na rev 2.
+
+Aproveitou-se a passada para olhar as duas páginas de novo, inteiras, nos três estados (escuro,
+claro, celular). O que mudou:
+
+| onde                    | problema visto                                                                 | o que foi feito                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| diagrama (ambos)        | um SVG só de 640px; no celular cada lado cabia num terço da tela e ficava ilegível | **dois painéis + seta, por flexbox**: lado a lado no desktop, empilhados no celular com a seta virada para baixo |
+| diagrama (integração)   | hub pequeno, rótulo torto                                                      | grade espaçada para um hub de 72px; rótulos alinhados à grade; o lado "ilhas" usa a mesma grade, com o meio vazio de propósito |
+| sinais                  | cinco cartões em duas colunas deixavam um buraco ao lado do quinto             | o cartão ímpar ocupa a linha inteira, com título e texto lado a lado                                   |
+| FAQ                     | o `FaqSection` trazia seção, container e medida próprios para dentro da página: 150px de buraco sob o título e os cartões 115px à direita dele | prop `embedded`: sem padding e sem container quando a página já tem os seus; título e lista na mesma borda esquerda das outras seções |
+| "Como o trabalho corre" | o número sobre a borda do cartão encostava no título da seção                  | `pt-5` na grade                                                                                        |
+| jornada                 | a semente era um ponto de 10px; a árvore, um pirulito                          | semente que preenche o selo; árvore em silhueta de conífera; folhas do broto mais largas               |
+| subtítulo do hero       | era a `metaDescription`, terminando em "Stone One, Jundiaí-SP." — lia como meta tag | chave nova `lead`, uma frase para gente; a meta continua só no `<head>`                                |
+| integração, prazo       | "As ondas seguintes" era título do passo 3 **e** do estágio 3, com a mesma frase nos dois | estágio 3 virou "Uma integração por vez", com texto próprio                                            |
+| mensagens               | a chave `timeframe` que a rev 2 disse ter saído ainda estava no arquivo, sem uso | removida das duas páginas                                                                              |
+| link para integração    | tinha a mesma borda à esquerda da analogia logo acima — o dono viu "uma nota embaixo da outra" | virou cartão de link, com a cara dos outros cartões; o cartão inteiro é o link, com seta à direita |
+
+**Descoberto no caminho:** a porta 3400 roda `next start`, não `next dev` — mudança nenhuma aparece
+sem `npm run build` e reiniciar. Foi o que fez a primeira conferência parecer que nada tinha mudado.
+
+Invariantes: 1.464 e 1.538 palavras renderizadas, 30 testes, `tsc`, lint e build limpos,
+`/en/<slug>` segue 404. Celular conferido num iframe de 390px dentro do navegador, não num aparelho.
+
+Fica para o dono: as seções "Como o trabalho corre" e "Prazo" contam a mesma sequência duas vezes
+(diagnóstico → primeira entrega → o que vem depois). R1.2 pede as duas, mas uma leitura do dono
+decide se vale fundir ou diferenciar mais o texto.

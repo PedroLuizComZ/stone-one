@@ -255,6 +255,7 @@
     "metaTitle": "Sistemas sob medida para empresas",
     "metaDescription": "Software construído para o jeito que a sua empresa já trabalha. Primeira entrega para ver funcionando em 4 a 6 semanas. Stone One, Jundiaí-SP.",
     "h1": "Sistemas sob medida para empresas",
+    "lead": "Software construído para o jeito que a sua empresa já trabalha — com a primeira entrega para ver funcionando em 4 a 6 semanas.",
     "intro": "Sistema sob medida é software construído para o jeito que a sua empresa já trabalha — em vez de obrigar a operação a se contorcer para caber numa ferramenta desenhada para outra empresa. A Stone One constrói esses sistemas em Jundiaí e região, para empresas que já têm operação rodando e precisam dela organizada.",
     "problemTitle": "Cinco sinais de que chegou a hora",
     "problemIntro": "Quase nenhuma empresa decide fazer software próprio do nada. A decisão aparece depois que algumas coisas começam a se repetir:",
@@ -296,7 +297,6 @@
     "how3Title": "Ciclos curtos até estabilizar",
     "how3Text": "A partir daí o sistema cresce em ciclos, com você vendo cada pedaço. Quando a operação está rodando em cima dele sem sobressalto, o projeto estabilizou — e aí a conversa muda para manutenção.",
     "timeframeTitle": "Prazo",
-    "timeframe": "Primeira entrega para ver funcionando em 4 a 6 semanas. É estimativa, e vale dizer por quê: sob medida muda de escopo no meio do caminho, porque o processo real sempre tem uma dobra que ninguém lembrou de contar. Quando muda, a conta é refeita junto com você antes de virar prazo novo. Quem promete que isso nunca acontece já está construindo a desculpa.",
     "related": "Um sistema sob medida raramente nasce sozinho: ele precisa conversar com o ERP, o financeiro e as planilhas que já rodam a operação. Essa parte tem página própria — <link>integração de sistemas</link>.",
     "faqTitle": "Perguntas frequentes",
     "q1": "Quanto custa um sistema sob medida?",
@@ -345,6 +345,7 @@
     "metaTitle": "Integração de sistemas via API para empresas",
     "metaDescription": "ERP, e-commerce, CRM e planilhas trabalhando como um sistema só. Dois sistemas com API documentada em 2 a 4 semanas. Stone One, Jundiaí-SP.",
     "h1": "Integração de sistemas",
+    "lead": "ERP, e-commerce, CRM e planilhas trabalhando como um sistema só — e o mesmo dado digitado uma vez.",
     "intro": "Integração de sistemas é fazer o ERP, o e-commerce, o CRM e as planilhas trabalharem como uma coisa só — para que o mesmo dado não precise ser digitado em três lugares, e para que ninguém precise abrir quatro telas para responder onde está um pedido. A Stone One faz essas integrações em Jundiaí e região, trabalhando com os sistemas que a empresa já tem.",
     "problemTitle": "Como o problema aparece",
     "problemIntro": "Integração raramente é pedida pelo nome. Ela é pedida assim:",
@@ -385,7 +386,6 @@
     "how3Title": "As ondas seguintes",
     "how3Text": "Com a primeira rodando, as próximas vêm por ordem de dor. Até três ou quatro integrações, conectar ponto a ponto resolve bem; acima disso vale discutir uma camada central, e essa conversa acontece quando o volume justificar, não antes.",
     "timeframeTitle": "Prazo",
-    "timeframe": "Dois sistemas com API documentada: de 2 a 4 semanas. ERP legado sem API nativa: a partir de 6 semanas, e nesse caso o diagnóstico vem antes do prazo, porque dar número sem olhar o legado é chute. A diferença entre os dois cenários é grande o suficiente para não ser escondida — quem promete o mesmo prazo para os dois normalmente ainda não fez o segundo.",
     "faqTitle": "Perguntas frequentes",
     "q1": "Preciso trocar meu ERP para integrar?",
     "a1": "Não. A integração trabalha com o ERP que você já tem. Trocar o ERP é um projeto muito maior, muito mais caro e quase sempre desnecessário para resolver o problema de dado digitado duas vezes. Se em algum momento a troca fizer sentido, isso aparece no diagnóstico como uma recomendação separada — não como condição para começar.",
@@ -426,8 +426,8 @@
     "journey2Title": "O primeiro fluxo no ar",
     "journey2Text": "Com API documentada: 2 a 4 semanas. ERP legado sem API nativa: a partir de 6, e o diagnóstico vem antes do prazo.",
     "journey3Week": "Daí em diante",
-    "journey3Title": "As ondas seguintes",
-    "journey3Text": "Com a primeira rodando, as próximas vêm por ordem de dor — não todas de uma vez.",
+    "journey3Title": "Uma integração por vez",
+    "journey3Text": "Cada nova integração entra depois que a anterior está estável, por ordem de dor — nunca todas de uma vez.",
     "journeyAnalogy": "A diferença entre os dois prazos é a diferença entre ligar numa tomada que já existe e ter que abrir a parede para passar o cano. Os dois acendem a luz no fim; só que um deles tem uma semana de parede pela frente, e é mais honesto dizer isso antes do que no meio da obra."
   }
 }

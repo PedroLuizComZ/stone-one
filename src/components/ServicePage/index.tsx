@@ -35,15 +35,19 @@ const Section = ({
   children,
   alt = false,
   wide = false,
+  first = false,
 }: {
   children: React.ReactNode;
   alt?: boolean;
   wide?: boolean;
+  /** The breadcrumb above already pads the bottom; the opening section does not pad the top twice. */
+  first?: boolean;
 }) => (
   <section
-    className={
-      alt ? "bg-gray-50 py-14 md:py-16 dark:bg-black/20" : "py-14 md:py-16"
-    }
+    className={[
+      alt ? "bg-gray-50 dark:bg-black/20" : "",
+      first ? "pt-10 pb-14 md:pt-4 md:pb-16" : "py-14 md:py-16",
+    ].join(" ")}
   >
     <div className="container">
       <div
@@ -76,7 +80,7 @@ const ServicePage = ({
 
   return (
     <article>
-      <Section wide>
+      <Section wide first>
         <HeroDiagram namespace={namespace} variant={diagram} />
         <p className="text-body-color max-w-[770px] text-lg leading-relaxed font-medium">
           {t("intro")}
@@ -113,28 +117,50 @@ const ServicePage = ({
         <TimeframeJourney namespace={namespace} stages={journeyStages} />
       </Section>
 
-      <Section>
+      <Section wide>
         {relatedHref ? (
-          <p className="border-primary/40 text-body-color mb-14 border-l-4 pl-5 text-base leading-relaxed font-medium">
-            {t.rich("related", {
-              link: (chunks) => (
-                <Link
-                  href={relatedHref}
-                  className="text-primary font-semibold hover:underline"
-                >
-                  {chunks}
-                </Link>
-              ),
-            })}
-          </p>
+          /* SOS-016 rev 3 — this used to share the left-border shape of the journey analogy
+             right above it, so the two read as one note stacked under another. A cross-link is
+             a card, like every other card on the page, and the whole card is the link. */
+          <Link
+            href={relatedHref}
+            className="group border-body-color/10 hover:border-primary/40 dark:bg-dark/40 mb-14 flex max-w-[800px] items-center justify-between gap-6 rounded-lg border bg-white/60 px-6 py-5 transition-colors"
+          >
+            <span className="text-body-color text-base leading-relaxed font-medium">
+              {t.rich("related", {
+                link: (chunks) => (
+                  <span className="text-primary font-semibold group-hover:underline">
+                    {chunks}
+                  </span>
+                ),
+              })}
+            </span>
+            <svg
+              viewBox="0 0 24 24"
+              className="text-primary h-6 w-6 shrink-0 transition-transform group-hover:translate-x-1"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </Link>
         ) : null}
 
         <SectionHeading>{t("faqTitle")}</SectionHeading>
-        <FaqSection
-          namespace={namespace}
-          questionKeys={questionKeys}
-          showSectionTitle={false}
-        />
+        {/* Answers stay at a reading measure; the heading shares the left edge of every other
+            section instead of starting 115px further in. */}
+        <div className="max-w-[800px]">
+          <FaqSection
+            namespace={namespace}
+            questionKeys={questionKeys}
+            showSectionTitle={false}
+            embedded
+          />
+        </div>
       </Section>
 
       <Section wide>

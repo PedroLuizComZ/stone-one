@@ -61,7 +61,7 @@ export default async function SistemasSobMedidaPage({
         description={t("metaDescription")}
         path={PATH}
       />
-      <Breadcrumb pageName={t("h1")} description={t("metaDescription")} />
+      <Breadcrumb pageName={t("h1")} description={t("lead")} />
       <ServicePage
         namespace="SistemasSobMedida"
         problemCount={5}

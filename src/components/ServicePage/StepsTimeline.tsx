@@ -25,7 +25,7 @@ const StepsTimeline = ({ namespace }: { namespace: string }) => {
   const t = useTranslations(namespace);
 
   return (
-    <div className="grid items-stretch gap-x-2 gap-y-8 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
+    <div className="grid items-stretch gap-x-2 gap-y-8 pt-5 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
       {[1, 2, 3].map((n) => (
         <div key={n} className="contents">
           {n > 1 && (

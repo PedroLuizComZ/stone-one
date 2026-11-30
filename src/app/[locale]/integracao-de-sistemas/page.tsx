@@ -64,7 +64,7 @@ export default async function IntegracaoDeSistemasPage({
         description={t("metaDescription")}
         path={PATH}
       />
-      <Breadcrumb pageName={t("h1")} description={t("metaDescription")} />
+      <Breadcrumb pageName={t("h1")} description={t("lead")} />
       <ServicePage
         namespace="IntegracaoDeSistemas"
         problemCount={5}
