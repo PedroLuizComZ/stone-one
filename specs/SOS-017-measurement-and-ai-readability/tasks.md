@@ -41,4 +41,4 @@ lives in this file and in the code comments; no separate `design.md`.
 - R2 — `ga-setup.md`, after T11.
 - Off-site list in `requirements.md` (Bing Webmaster + Places, Google Business Profile, LinkedIn,
   directories, monthly assistant check).
-- **2027-01-04** — decide price ranges (service FAQs + home FAQ "orçamento sob consulta").
+- ~~2027-01-04 — decide price ranges~~ — decided 2026-11-30: no numbers; FAQ answers explain how pricing works.

@@ -174,7 +174,11 @@ Recorded here so they are not lost; none blocks this spec.
 
 ## Out of scope
 
-- **Price ranges.** Both service pages answer "quanto custa?" with "depende" and no number. A
+- **Price ranges — DECIDED 2026-11-30: no numbers.** Every project is priced case by case, and the
+  real floor (a simple landing page) would anchor the systems pages as cheap. The answers already
+  explain what drives the price and that it is fixed per scope; they gained one line on what comes
+  after delivery, and the home FAQ dropped "orçamento sob consulta" for the same explanation.
+  _Original note:_ Both service pages answer "quanto custa?" with "depende" and no number. A
   realistic range — in the FAQ answer first, then a dedicated "quanto custa um sistema sob medida"
   page — is the strongest content bet for AI citation, because assistants quote numbers and almost
   no competitor publishes one. It needs the owner's numbers, not code. **Decision date: 2027-01-04**,
