@@ -1,10 +1,8 @@
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import ServicePage from "@/components/ServicePage";
 import ServiceJsonLd from "@/components/ServiceJsonLd";
-import { routing } from "@/i18n/routing";
 import { ogLocale, pageAlternates } from "@/lib/seo";
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 const QUESTION_KEYS = ["q1", "q2", "q3", "q4", "q5", "q6"] as const;
@@ -17,18 +15,12 @@ const JOURNEY_STAGES = [
 
 const PATH = "/integracao-de-sistemas";
 
-/**
- * SOS-015 R2.3 — this page is Portuguese only. The guard lives in both exports because
- * generateMetadata runs first: without it, every /en request calls getTranslations on a namespace
- * en.json does not have and floods the log before the 404 it was always going to produce.
- */
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  if (locale !== routing.defaultLocale) notFound();
 
   const t = await getTranslations({
     locale,
@@ -53,7 +45,6 @@ export default async function IntegracaoDeSistemasPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  if (locale !== routing.defaultLocale) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("IntegracaoDeSistemas");
 
@@ -62,6 +53,7 @@ export default async function IntegracaoDeSistemasPage({
       <ServiceJsonLd
         name={t("h1")}
         description={t("metaDescription")}
+        locale={locale}
         path={PATH}
       />
       <Breadcrumb pageName={t("h1")} description={t("lead")} />

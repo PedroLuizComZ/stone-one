@@ -1,10 +1,11 @@
-import { SITE_URL } from "@/lib/seo";
+import { publicUrl } from "@/lib/seo";
 import { ORGANIZATION_ID } from "./JsonLd";
 
 interface ServiceJsonLdProps {
   name: string;
   description: string;
-  /** Path of the page this service is described on, e.g. "/sistemas-sob-medida". */
+  locale: string;
+  /** Internal path of the page this service is described on, e.g. "/sistemas-sob-medida". */
   path: string;
 }
 
@@ -13,21 +14,27 @@ interface ServiceJsonLdProps {
  * Duplicating the company inline is how the two descriptions drift apart after the first
  * address change.
  */
-const ServiceJsonLd = ({ name, description, path }: ServiceJsonLdProps) => {
+const ServiceJsonLd = ({ name, description, locale, path }: ServiceJsonLdProps) => {
+  const url = publicUrl(locale, path);
   const service = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${SITE_URL}${path}#service`,
+    "@id": `${url}#service`,
     name,
     description,
     serviceType: name,
     provider: { "@id": ORGANIZATION_ID },
-    areaServed: {
-      "@type": "City",
-      name: "Jundiaí",
-      containedInPlace: { "@type": "State", name: "São Paulo" },
-    },
-    url: `${SITE_URL}${path}`,
+    // SOS-019: the Portuguese page sells locally; the English one is for clients abroad, mostly
+    // the US, served remotely.
+    areaServed:
+      locale === "en"
+        ? { "@type": "Country", name: "United States" }
+        : {
+            "@type": "City",
+            name: "Jundiaí",
+            containedInPlace: { "@type": "State", name: "São Paulo" },
+          },
+    url,
   };
 
   return (

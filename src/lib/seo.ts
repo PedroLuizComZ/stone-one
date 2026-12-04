@@ -26,6 +26,11 @@ export interface SiteRoute {
    * "/contato"). Absent means the Portuguese URL is `path` itself.
    */
   pt?: string;
+  /**
+   * SOS-019 — the public English URL (after "/en") when it differs from `path`
+   * ("/sistemas-sob-medida" is served at "/en/custom-software-development"). Absent means `path`.
+   */
+  en?: string;
   /** The page exists in Portuguese and has no English counterpart. */
   ptOnly?: boolean;
 }
@@ -34,17 +39,17 @@ export const SITE_ROUTES: SiteRoute[] = [
   { path: "" },
   { path: "/about", pt: "/sobre" },
   { path: "/contact", pt: "/contato" },
-  { path: "/sistemas-sob-medida", ptOnly: true },
-  { path: "/integracao-de-sistemas", ptOnly: true },
+  { path: "/sistemas-sob-medida", en: "/custom-software-development" },
+  { path: "/integracao-de-sistemas", en: "/systems-integration" },
 ];
 
 /**
  * SOS-018 — the public URL of an internal path in a locale. Portuguese is unprefixed and uses the
- * route's `pt` slug; English is `/en` + the internal path. Unknown paths pass through unchanged.
+ * route's `pt` slug; English is `/en` + the route's `en` slug (SOS-019) or the internal path. Unknown paths pass through unchanged.
  */
 export function publicUrl(locale: string, path: string): string {
-  if (locale === "en") return `${SITE_URL}/en${path}`;
   const route = SITE_ROUTES.find((r) => r.path === path);
+  if (locale === "en") return `${SITE_URL}/en${route?.en ?? path}`;
   return `${SITE_URL}${(route?.pt ?? path) || "/"}`;
 }
 
@@ -54,9 +59,9 @@ export function publicUrl(locale: string, path: string): string {
  */
 export function localizedPathnames(): Record<string, string | { "pt-BR": string; en: string }> {
   return Object.fromEntries(
-    SITE_ROUTES.map(({ path, pt }) => [
+    SITE_ROUTES.map(({ path, pt, en }) => [
       path || "/",
-      pt ? { "pt-BR": pt, en: path } : path || "/",
+      pt || en ? { "pt-BR": pt ?? path, en: en ?? path } : path || "/",
     ]),
   );
 }

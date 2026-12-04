@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
 export type CalculatorVariant = "hours" | "entries";
@@ -18,6 +18,7 @@ const Slider = ({
   step,
   onChange,
   suffix,
+  locale,
 }: {
   label: string;
   value: number;
@@ -26,12 +27,13 @@ const Slider = ({
   step: number;
   onChange: (value: number) => void;
   suffix: string;
+  locale: string;
 }) => (
   <label className="block">
     <span className="mb-2 flex items-baseline justify-between gap-4">
       <span className="text-body-color text-sm font-medium">{label}</span>
       <span className="text-primary text-xl font-bold tabular-nums">
-        {value.toLocaleString("pt-BR")}
+        {value.toLocaleString(locale)}
         <span className="text-body-color ml-1 text-xs font-medium">
           {suffix}
         </span>
@@ -58,6 +60,7 @@ const Slider = ({
  */
 const CostCalculator = ({ namespace, variant }: CostCalculatorProps) => {
   const t = useTranslations(namespace);
+  const locale = useLocale();
   const [primaryValue, setPrimaryValue] = useState(variant === "hours" ? 2 : 3);
   const [secondaryValue, setSecondaryValue] = useState(
     variant === "hours" ? 6 : 200,
@@ -94,6 +97,7 @@ const CostCalculator = ({ namespace, variant }: CostCalculatorProps) => {
               step={1}
               onChange={setPrimaryValue}
               suffix={t("calcPrimarySuffix")}
+              locale={locale}
             />
             <Slider
               label={t("calcSecondaryLabel")}
@@ -103,6 +107,7 @@ const CostCalculator = ({ namespace, variant }: CostCalculatorProps) => {
               step={variant === "hours" ? 1 : 20}
               onChange={setSecondaryValue}
               suffix={t("calcSecondarySuffix")}
+              locale={locale}
             />
           </div>
 
@@ -114,14 +119,14 @@ const CostCalculator = ({ namespace, variant }: CostCalculatorProps) => {
               {t("calcResultLabel")}
             </p>
             <p className="text-primary text-5xl font-bold tabular-nums">
-              {Math.round(hoursPerYear).toLocaleString("pt-BR")}
+              {Math.round(hoursPerYear).toLocaleString(locale)}
             </p>
             <p className="text-body-color mb-4 text-sm font-medium">
               {t("calcResultUnit")}
             </p>
             <p className="border-body-color/15 text-body-color border-t pt-4 text-sm font-medium">
               {t("calcResultEquivalent", {
-                days: Math.round(workingDays).toLocaleString("pt-BR"),
+                days: Math.round(workingDays).toLocaleString(locale),
               })}
             </p>
           </div>
