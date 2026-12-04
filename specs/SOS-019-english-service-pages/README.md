@@ -1,6 +1,6 @@
 # SOS-019 — The service pages in English
 
-Status: IMPLEMENTED 2026-12-04, awaiting Pedro's review of the copy and the go-ahead to deploy.
+Status: LIVE 2026-12-04 (copy and deploy approved by Pedro in chat).
 Asked by Pedro in chat after seeing a lot of US traffic in the analytics.
 
 ## Why
@@ -37,7 +37,6 @@ hits from the US), but pages in English cost little and give real US visitors so
 - Local server: both English URLs 200, `lang="en"`, canonical and hreflang pairs right, Service
   JSON-LD with the English URL; sitemap has 10 URLs; `/en` links both pages; no console errors.
 
-## For Pedro to confirm
+## Confirmed
 
-- "We work remotely, with business hours that overlap the US workday" — true, and are calls in
-  English OK? If not, drop the sentence.
+- "Business hours that overlap the US workday" stays: Pedro confirmed calls in English are fine.
