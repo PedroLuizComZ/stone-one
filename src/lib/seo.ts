@@ -41,6 +41,9 @@ export const SITE_ROUTES: SiteRoute[] = [
   { path: "/contact", pt: "/contato" },
   { path: "/sistemas-sob-medida", en: "/custom-software-development" },
   { path: "/integracao-de-sistemas", en: "/systems-integration" },
+  // City pages: local searches in Portuguese, so there is no English version.
+  { path: "/desenvolvimento-de-software-campinas", ptOnly: true },
+  { path: "/desenvolvimento-de-software-sao-paulo", ptOnly: true },
 ];
 
 /**

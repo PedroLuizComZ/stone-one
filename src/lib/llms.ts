@@ -27,6 +27,14 @@ export const PAGE_META: Record<string, { title: string; description: string }> =
     title: "IntegracaoDeSistemas.metaTitle",
     description: "IntegracaoDeSistemas.metaDescription",
   },
+  "/desenvolvimento-de-software-campinas": {
+    title: "SoftwareCampinas.metaTitle",
+    description: "SoftwareCampinas.metaDescription",
+  },
+  "/desenvolvimento-de-software-sao-paulo": {
+    title: "SoftwareSaoPaulo.metaTitle",
+    description: "SoftwareSaoPaulo.metaDescription",
+  },
 };
 
 function lookup(messages: Messages, dotted: string): string {

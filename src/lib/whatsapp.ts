@@ -14,6 +14,8 @@ const MESSAGE_BY_PATH: Record<string, string> = {
   "/contact": "messageContact",
   "/sistemas-sob-medida": "messageSistemas",
   "/integracao-de-sistemas": "messageIntegracao",
+  "/desenvolvimento-de-software-campinas": "messageCampinas",
+  "/desenvolvimento-de-software-sao-paulo": "messageSaoPaulo",
 };
 
 export const FALLBACK_MESSAGE_KEY = "message";

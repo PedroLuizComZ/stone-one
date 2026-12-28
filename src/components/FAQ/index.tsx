@@ -6,7 +6,7 @@ import FaqSection from "./FaqSection";
 const FAQ = () => (
   <FaqSection
     namespace="FAQ"
-    questionKeys={["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"]}
+    questionKeys={["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9"]}
   />
 );
 

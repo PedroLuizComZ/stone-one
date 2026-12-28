@@ -9,6 +9,7 @@ const Footer = () => {
   const locale = useLocale();
   // SOS-015 R4.2: the pt-only pages never show up in the English footer.
   const showPtOnly = isLinkableIn(locale, "/sistemas-sob-medida");
+  const showCityPages = isLinkableIn(locale, "/desenvolvimento-de-software-campinas");
 
   return (
     <>
@@ -79,6 +80,26 @@ const Footer = () => {
                       {t("about")}
                     </Link>
                   </li>
+                  {showCityPages ? (
+                    <>
+                      <li>
+                        <Link
+                          href="/desenvolvimento-de-software-campinas"
+                          className="text-body-color hover:text-primary dark:text-body-color-dark dark:hover:text-primary mb-4 inline-block text-base duration-300"
+                        >
+                          {t("cityCampinas")}
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          href="/desenvolvimento-de-software-sao-paulo"
+                          className="text-body-color hover:text-primary dark:text-body-color-dark dark:hover:text-primary mb-4 inline-block text-base duration-300"
+                        >
+                          {t("citySaoPaulo")}
+                        </Link>
+                      </li>
+                    </>
+                  ) : null}
                 </ul>
               </div>
             </div>

@@ -31,7 +31,7 @@ export interface ServicePageProps {
  * a bar — and the section backgrounds alternate, so the page has a rhythm to scroll through
  * instead of one uniform grey mass.
  */
-const Section = ({
+export const Section = ({
   children,
   alt = false,
   wide = false,
@@ -59,7 +59,7 @@ const Section = ({
   </section>
 );
 
-const SectionHeading = ({ children }: { children: React.ReactNode }) => (
+export const SectionHeading = ({ children }: { children: React.ReactNode }) => (
   <h2 className="mb-8 text-2xl font-bold text-black sm:text-3xl dark:text-white">
     {children}
   </h2>

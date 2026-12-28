@@ -177,7 +177,9 @@
     "q7": "How do I follow the project's progress?",
     "a7": "We work with frequent deliveries and direct communication: you see the project evolving in a staging environment and validate each stage before we move forward.",
     "q8": "Where is Stone One based?",
-    "a8": "We are based in Jundiaí, in the state of São Paulo, Brazil, and work remotely with clients in Brazil and abroad."
+    "a8": "We are based in Jundiaí, in the state of São Paulo, Brazil, and work remotely with clients in Brazil and abroad.",
+    "q9": "Which industries have you worked with?",
+    "a9": "We have experience with systems for healthcare, retail, beverages, e-commerce, real estate, recycling and the circular economy. We are not tied to one industry: every project starts with how your operation works."
   },
   "CtaSection": {
     "title": "Ready to bring your idea to life?",

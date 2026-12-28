@@ -88,8 +88,12 @@ describe("SOS-019 — the service pages in English", () => {
     });
   }
 
-  it("has no Portuguese-only page left (the mechanism stays for the next one)", () => {
-    expect(SITE_ROUTES.filter((route) => route.ptOnly)).toEqual([]);
+  it("keeps only the city pages in Portuguese alone", () => {
+    expect(SITE_ROUTES.filter((route) => route.ptOnly).map(({ path }) => path)).toEqual([
+      "/desenvolvimento-de-software-campinas",
+      "/desenvolvimento-de-software-sao-paulo",
+    ]);
+    expect(isLinkableIn("en", "/desenvolvimento-de-software-campinas")).toBe(false);
     expect(isPtOnly("/sistemas-sob-medida")).toBe(false);
   });
 
@@ -132,6 +136,8 @@ describe("SOS-018 — Portuguese URLs in Portuguese", () => {
         "pt-BR": "/integracao-de-sistemas",
         en: "/systems-integration",
       },
+      "/desenvolvimento-de-software-campinas": "/desenvolvimento-de-software-campinas",
+      "/desenvolvimento-de-software-sao-paulo": "/desenvolvimento-de-software-sao-paulo",
     });
   });
 

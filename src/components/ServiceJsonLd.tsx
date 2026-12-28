@@ -7,6 +7,8 @@ interface ServiceJsonLdProps {
   locale: string;
   /** Internal path of the page this service is described on, e.g. "/sistemas-sob-medida". */
   path: string;
+  /** The city a Portuguese page sells to. */
+  city?: string;
 }
 
 /**
@@ -14,7 +16,7 @@ interface ServiceJsonLdProps {
  * Duplicating the company inline is how the two descriptions drift apart after the first
  * address change.
  */
-const ServiceJsonLd = ({ name, description, locale, path }: ServiceJsonLdProps) => {
+const ServiceJsonLd = ({ name, description, locale, path, city = "Jundiaí" }: ServiceJsonLdProps) => {
   const url = publicUrl(locale, path);
   const service = {
     "@context": "https://schema.org",
@@ -31,7 +33,7 @@ const ServiceJsonLd = ({ name, description, locale, path }: ServiceJsonLdProps) 
         ? { "@type": "Country", name: "United States" }
         : {
             "@type": "City",
-            name: "Jundiaí",
+            name: city,
             containedInPlace: { "@type": "State", name: "São Paulo" },
           },
     url,
