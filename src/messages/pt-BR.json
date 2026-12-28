@@ -1,13 +1,13 @@
 {
   "Metadata": {
-    "defaultTitle": "Stone One - Desenvolvimento de Software de Alta Qualidade",
-    "description": "Transformamos suas ideias em realidade digital. Sites, sistemas, aplicativos e soluções com Inteligência Artificial para impulsionar seu negócio.",
+    "defaultTitle": "Empresa de TI e Software em Jundiaí | Stone One",
+    "description": "Empresa de TI em Jundiaí focada em software: sistemas sob medida, integrações, sites, aplicativos e IA para empresas de Jundiaí, Campinas e São Paulo.",
     "about": {
-      "title": "Sobre Nós",
+      "title": "Software house em Jundiaí: sobre nós",
       "description": "Conheça a Stone One: uma software house de Jundiaí que constrói sistemas, sites e aplicativos para a operação de quem já está rodando."
     },
     "contact": {
-      "title": "Contato",
+      "title": "Contato: empresa de software em Jundiaí",
       "description": "Fale com a Stone One sobre o seu projeto. A gente responde com escopo, prazo e preço."
     }
   },
@@ -20,14 +20,14 @@
     "integracao": "Integração"
   },
   "Hero": {
-    "title": "Desenvolvimento de Software de Alta Qualidade",
-    "subtitle": "Sites, sistemas, aplicativos e soluções com Inteligência Artificial sob medida para o seu negócio. Do primeiro contato à entrega, um parceiro técnico que transforma sua ideia em produto.",
+    "title": "Empresa de TI em Jundiaí: sistemas, sites e aplicativos sob medida",
+    "subtitle": "A Stone One desenvolve software para empresas de Jundiaí, Campinas e São Paulo: sistemas, integrações, sites, aplicativos e Inteligência Artificial. Do primeiro contato à entrega, você fala direto com quem constrói.",
     "ctaPrimary": "Vamos conversar",
     "ctaSecondary": "Nossos Serviços"
   },
   "Features": {
     "title": "Nossos Serviços",
-    "paragraph": "Oferecemos soluções completas em desenvolvimento de software para transformar suas ideias em realidade digital.",
+    "paragraph": "Desenvolvimento de software para empresas de Jundiaí, Campinas, São Paulo e todo o Brasil.",
     "sites": {
       "title": "Desenvolvimento de Sites",
       "paragraph": "Criamos sites modernos, responsivos e otimizados para conversão. Desde landing pages até e-commerces completos, sempre com foco em performance e experiência do usuário."
@@ -175,7 +175,9 @@
     "q6": "Vocês trabalham com Inteligência Artificial?",
     "a6": "Sim. Desenvolvemos chatbots, automações inteligentes e integramos modelos de IA como ChatGPT e Claude a sites e sistemas — tanto em projetos novos quanto em sistemas que você já usa.",
     "q7": "Como acompanho o andamento do projeto?",
-    "a7": "Trabalhamos com entregas frequentes e comunicação direta: você vê o projeto evoluindo em ambiente de testes e valida cada etapa antes de seguirmos adiante."
+    "a7": "Trabalhamos com entregas frequentes e comunicação direta: você vê o projeto evoluindo em ambiente de testes e valida cada etapa antes de seguirmos adiante.",
+    "q8": "A Stone One é uma empresa de TI em Jundiaí? Quais cidades atende?",
+    "a8": "Sim. Somos uma empresa de TI de Jundiaí (SP) focada em desenvolvimento de software: sistemas sob medida, integração entre sistemas, sites, aplicativos e Inteligência Artificial. Atendemos três regiões: Jundiaí (incluindo Várzea Paulista, Campo Limpo Paulista, Itupeva, Louveira, Cabreúva e Jarinu), Campinas e São Paulo. Também atendemos clientes de todo o Brasil de forma remota."
   },
   "CtaSection": {
     "title": "Pronto para tirar sua ideia do papel?",
@@ -222,6 +224,7 @@
   },
   "Footer": {
     "tagline": "Software feito para a operação que você já tem: sites, sistemas, aplicativos e automações com IA.",
+    "location": "Jundiaí – SP · Atendemos Jundiaí, Campinas e São Paulo",
     "usefulLinksTitle": "Links Úteis",
     "home": "Início",
     "services": "Serviços",

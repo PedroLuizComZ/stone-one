@@ -11,13 +11,26 @@ export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
  */
 export const SAME_AS: string[] = ["https://www.instagram.com/stoneoneti/"];
 
+/** Jundiaí and its region, Campinas and São Paulo: the same cities the home FAQ (q8) names. */
+const LOCAL_CITIES = [
+  "Jundiaí",
+  "Várzea Paulista",
+  "Campo Limpo Paulista",
+  "Itupeva",
+  "Louveira",
+  "Cabreúva",
+  "Jarinu",
+  "Campinas",
+  "São Paulo",
+];
+
 const organization = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": ORGANIZATION_ID,
   name: "Stone One",
   url: SITE_URL,
-  logo: `${SITE_URL}/images/logo/stoneone-logo.svg`,
+  logo: `${SITE_URL}/images/logo/stoneone-logo.png`,
   telephone: "+55-11-97318-7541",
   address: {
     "@type": "PostalAddress",
@@ -26,7 +39,15 @@ const organization = {
     addressRegion: "SP",
     addressCountry: "BR",
   },
-  areaServed: ["BR", "US"],
+  areaServed: [
+    ...LOCAL_CITIES.map((name) => ({
+      "@type": "City",
+      name,
+      containedInPlace: { "@type": "State", name: "São Paulo" },
+    })),
+    { "@type": "Country", name: "Brazil" },
+    { "@type": "Country", name: "United States" },
+  ],
   description: ORGANIZATION_DESCRIPTION,
   ...(SAME_AS.length > 0 && { sameAs: SAME_AS }),
 };

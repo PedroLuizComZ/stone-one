@@ -39,6 +39,13 @@ const Footer = () => {
                 <p className="text-body-color dark:text-body-color-dark mb-9 text-base leading-relaxed">
                   {t("tagline")}
                 </p>
+                <p className="text-body-color dark:text-body-color-dark text-base leading-relaxed">
+                  {t("location")}
+                  <br />
+                  <a href="tel:+5511973187541" className="hover:text-primary duration-300">
+                    (11) 97318-7541
+                  </a>
+                </p>
               </div>
             </div>
 

@@ -175,7 +175,9 @@
     "q6": "Do you work with Artificial Intelligence?",
     "a6": "Yes. We build chatbots and intelligent automations, and integrate AI models such as ChatGPT and Claude into websites and systems — both new projects and systems you already use.",
     "q7": "How do I follow the project's progress?",
-    "a7": "We work with frequent deliveries and direct communication: you see the project evolving in a staging environment and validate each stage before we move forward."
+    "a7": "We work with frequent deliveries and direct communication: you see the project evolving in a staging environment and validate each stage before we move forward.",
+    "q8": "Where is Stone One based?",
+    "a8": "We are based in Jundiaí, in the state of São Paulo, Brazil, and work remotely with clients in Brazil and abroad."
   },
   "CtaSection": {
     "title": "Ready to bring your idea to life?",
@@ -222,6 +224,7 @@
   },
   "Footer": {
     "tagline": "Software built for the operation you already have: websites, systems, apps and AI-powered automation.",
+    "location": "Jundiaí, São Paulo, Brazil",
     "usefulLinksTitle": "Useful Links",
     "home": "Home",
     "services": "Services",
